@@ -1,17 +1,477 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FAQs and Support | BiteEco</title><meta name="description" content="Find answers about BiteEco sample food offers, reservations, food information and business participation."><meta name="theme-color" content="#063e2e"><!-- GA4: Add the real Measurement ID only after creating your GA4 web stream. --><!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script> --><link rel="stylesheet" href="styles.css"></head><body><a class="skip" href="#main">Skip to main content</a><div class="announcement"><div class="container"><span>🍃 Good food deserves a second chance.</span><span>Manchester, UK · Sustainable surplus-food marketplace</span></div></div><header class="header"><div class="container nav"><a class="logo" href="index.html" aria-label="BiteEco home"><span class="leaf">❧</span><span>Bite<span>Eco</span></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">☰ Menu</button><nav class="navlinks" id="main-nav" aria-label="Main navigation"><a href="index.html" >Home</a><a href="find-food.html" >Find Food</a><a href="how-it-works.html" >How It Works</a><a href="businesses.html" >For Businesses</a><a href="sustainability.html" >Sustainability</a><a href="blog.html" >Blog/Resources</a><a href="about.html" >About</a><a href="support.html" aria-current=page>Support</a></nav><div class="nav-actions"><a class="btn small light" href="account.html">Account ↗</a></div></div></header><main id="main">
-<section class="page-hero"><div class="container"><span class="eyebrow">Help centre</span><h1>Questions? We can help.</h1><p>Find answers about how the proposed BiteEco marketplace is intended to work.</p></div></section>
-<section class="content container"><div class="panel"><h2>Frequently asked questions</h2>
-<details class="faq"><summary>Are the food offers on this website real?</summary><p>No. The offers, business names, prices and collection times are illustrative examples created for this academic prototype.</p></details>
-<details class="faq"><summary>Can I place an order or make a payment?</summary><p>No. The website does not currently connect to a reservation system, payment provider or live inventory database.</p></details>
-<details class="faq"><summary>How would food collection work?</summary><p>In a live service, each offer would show the participating business and collection window. The consumer would collect directly from that business after a confirmed reservation.</p></details>
-<details class="faq"><summary>How are allergens and ingredients handled?</summary><p>A live service would require businesses to provide accurate ingredient and allergen information. Consumers should confirm details with the business before purchase. This prototype does not verify food information.</p></details>
-<details class="faq"><summary>Can a restaurant or café join BiteEco?</summary><p>The concept is designed for restaurants, cafés and other food-service businesses. Use the demonstration interest form on the For Businesses page; it does not transmit information.</p></details>
-<details class="faq"><summary>Does BiteEco calculate food waste saved?</summary><p>Not in this prototype. Any future impact reporting would need verified transaction and collection data and a published calculation method.</p></details>
-</div><div class="cta-band" style="margin-top:24px"><div><h2>Still have a question?</h2><p>Send a demonstration enquiry through the contact page.</p></div><a class="btn light" href="contact.html">Contact BiteEco →</a></div></section>
-</main>
-<footer class="footer"><div class="container footer-grid">
-<div><a class="logo" href="index.html"><span class="leaf">❧</span><span>Bite<span>Eco</span></span></a><p>Save food. Save money. Support local businesses. BiteEco is a proposed sustainable surplus-food marketplace designed around better use of suitable unsold food.</p></div>
-<div><h3>Explore</h3><div class="footer-links"><a href="find-food.html">Find Food</a><a href="how-it-works.html">How It Works</a><a href="businesses.html">For Businesses</a><a href="sustainability.html">Sustainability</a></div></div>
-<div><h3>Help & Information</h3><div class="footer-links"><a href="about.html">About BiteEco</a><a href="blog.html">Blog / Resources</a><a href="support.html">FAQs & Support</a><a href="contact.html">Contact</a><a href="account.html">Account demo</a></div></div>
-<div><h3>Stay in the loop</h3><p>Get occasional updates about affordable food and reducing food waste.</p><form class="newsletter" onsubmit="event.preventDefault();this.querySelector('button').textContent='Thanks!';"><label class="sr-only" for="news-email">Email address</label><input id="news-email" type="email" placeholder="Your email address" required><button class="btn small" type="submit">Join</button></form><p class="muted">Demo form only; no details are sent.</p></div>
-</div><div class="container copyright"><span>© 2026 BiteEco · Academic website prototype</span><span><a href="support.html">FAQs</a> &nbsp;·&nbsp; <a href="contact.html">Contact</a> &nbsp;·&nbsp; Sample offers are illustrative</span></div></footer><script src="assets/site.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BiteEco Support | Frequently Asked Questions</title>
+
+    <meta name="description"
+        content="Find answers about BiteEco, its surplus food marketplace concept, demonstration food offers, business participation and website functionality.">
+
+    <meta name="keywords"
+        content="BiteEco support, surplus food FAQ, food marketplace help, Manchester food waste">
+
+    <meta name="author" content="BiteEco">
+
+    <link rel="stylesheet" href="styles.css">
+    <script src="site.js" defer></script>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+
+        <div class="container nav-container">
+
+            <a href="index.html" class="logo">BiteEco</a>
+
+            <button class="menu-toggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="primary-navigation">
+                ☰
+            </button>
+
+            <nav class="navlinks"
+                id="primary-navigation"
+                aria-label="Main navigation">
+
+                <a href="index.html">Home</a>
+                <a href="find-food.html">Find Food</a>
+                <a href="how-it-works.html">How It Works</a>
+                <a href="about.html">About</a>
+                <a href="businesses.html">For Businesses</a>
+                <a href="sustainability.html">Sustainability</a>
+                <a href="blog.html">Blog</a>
+                <a href="support.html">Support</a>
+                <a href="contact.html">Contact</a>
+                <a href="account.html">Account</a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main id="main-content">
+
+        <section class="page-hero">
+
+            <div class="container">
+
+                <p class="eyebrow">HELP AND INFORMATION</p>
+
+                <h1>How Can We Help You?</h1>
+
+                <p>
+                    Find answers about the BiteEco concept,
+                    food listings, sustainability and
+                    demonstration website features.
+                </p>
+
+                <a href="#faq-section" class="btn btn-primary">
+                    Browse FAQs
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <h2>Quick Support Categories</h2>
+
+                </div>
+
+                <div class="card-grid">
+
+                    <article class="info-card">
+
+                        <h3>Finding Food</h3>
+
+                        <p>
+                            Understand how to explore and
+                            filter the illustrative food offers.
+                        </p>
+
+                        <a href="find-food.html">
+                            Explore Food Listings
+                        </a>
+
+                    </article>
+
+                    <article class="info-card">
+
+                        <h3>Business Participation</h3>
+
+                        <p>
+                            Learn about the proposed process
+                            for restaurants, cafés and retailers.
+                        </p>
+
+                        <a href="businesses.html">
+                            Business Information
+                        </a>
+
+                    </article>
+
+                    <article class="info-card">
+
+                        <h3>Website Information</h3>
+
+                        <p>
+                            Understand what the academic
+                            prototype can and cannot do.
+                        </p>
+
+                        <a href="about.html">
+                            About the Project
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="section section-alt" id="faq-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <h2>Frequently Asked Questions</h2>
+
+                    <p>
+                        Select a question to expand its answer.
+                    </p>
+
+                </div>
+
+
+                <div class="faq-list">
+
+
+                    <article class="faq-item">
+
+                        <button class="faq-question"
+                            type="button"
+                            aria-expanded="false">
+
+                            What is BiteEco?
+
+                        </button>
+
+                        <div class="faq-answer" hidden>
+
+                            <p>
+                                BiteEco is an academic sustainable
+                                surplus food marketplace concept.
+                                It demonstrates how consumers
+                                could discover suitable surplus
+                                food offers from local businesses.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="faq-item">
+
+                        <button class="faq-question"
+                            type="button"
+                            aria-expanded="false">
+
+                            Is BiteEco a live marketplace?
+
+                        </button>
+
+                        <div class="faq-answer" hidden>
+
+                            <p>
+                                No. The current website is a
+                                coursework prototype. It does
+                                not operate a live marketplace
+                                or connect to participating
+                                business inventory.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="faq-item">
+
+                        <button class="faq-question"
+                            type="button"
+                            aria-expanded="false">
+
+                            Are the food offers real?
+
+                        </button>
+
+                        <div class="faq-answer" hidden>
+
+                            <p>
+                                No. The food listings and prices
+                                shown are illustrative examples
+                                created to demonstrate the
+                                website's search and filtering
+                                features.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="faq-item">
+
+                        <button class="faq-question"
+                            type="button"
+                            aria-expanded="false">
+
+                            Can I reserve or purchase food?
+
+                        </button>
+
+                        <div class="faq-answer" hidden>
+
+                            <p>
+                                No actual reservation or purchase
+                                can be made through this prototype.
+                                The selection buttons only display
+                                demonstration feedback.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="faq-item">
+
+                        <button class="faq-question"
+                            type="button"
+                            aria-expanded="false">
+
+                            How does the food search work?
+
+                        </button>
+
+                        <div class="faq-answer" hidden>
+
+                            <p>
+                                The Find Food page allows visitors
+                                to search illustrative offers by
+                                keyword, category and location.
+                                Visitors can also sort the displayed
+                                examples by price or name.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="faq-item">
+
+                        <button class="faq-question"
+                            type="button"
+                            aria-expanded="false">
+
+                            How can a restaurant or café express interest?
+
+                        </button>
+
+                        <div class="faq-answer" hidden>
+
+                            <p>
+                                Businesses can visit the For
+                                Businesses page and complete
+                                the demonstration interest form.
+                                The form is not connected to a
+                                submission service.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="faq-item">
+
+                        <button class="faq-question"
+                            type="button"
+                            aria-expanded="false">
+
+                            Does BiteEco process online payments?
+
+                        </button>
+
+                        <div class="faq-answer" hidden>
+
+                            <p>
+                                No. The prototype does not
+                                include payment processing,
+                                financial transactions or
+                                booking confirmation.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="faq-item">
+
+                        <button class="faq-question"
+                            type="button"
+                            aria-expanded="false">
+
+                            Are contact form submissions received?
+
+                        </button>
+
+                        <div class="faq-answer" hidden>
+
+                            <p>
+                                No. The contact and business
+                                forms demonstrate front-end
+                                interactions only. They do not
+                                send or store submitted information.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="faq-item">
+
+                        <button class="faq-question"
+                            type="button"
+                            aria-expanded="false">
+
+                            What should consumers check before eating surplus food?
+
+                        </button>
+
+                        <div class="faq-answer" hidden>
+
+                            <p>
+                                Consumers should check allergen
+                                information, use-by dates,
+                                storage instructions, product
+                                condition and any relevant
+                                collection guidance. Food safety
+                                must always take priority.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="faq-item">
+
+                        <button class="faq-question"
+                            type="button"
+                            aria-expanded="false">
+
+                            How can I provide feedback about the website?
+
+                        </button>
+
+                        <div class="faq-answer" hidden>
+
+                            <p>
+                                You can use the Contact page
+                                to explore the demonstration
+                                feedback form. The current
+                                prototype does not transmit
+                                the message.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="cta-panel">
+
+                    <h2>Still Have a Question?</h2>
+
+                    <p>
+                        Visit our contact page to explore
+                        the demonstration enquiry experience.
+                    </p>
+
+                    <a href="contact.html" class="btn btn-primary">
+                        Contact BiteEco
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <p>
+                <strong>BiteEco</strong> |
+                Sustainable Surplus Food Marketplace Concept
+            </p>
+
+            <p>Manchester, United Kingdom</p>
+
+            <p>
+                <a href="about.html">About</a> |
+                <a href="blog.html">Blog</a> |
+                <a href="contact.html">Contact</a>
+            </p>
+
+            <p>
+                © <span id="current-year"></span> BiteEco.
+                Academic demonstration website.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
