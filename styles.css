@@ -993,3 +993,66 @@ article[id] {
     opacity: 0.8;
 }
 
+/* =========================================
+   FAQ ACCORDION
+========================================= */
+
+.faq-list {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    margin-bottom: 14px;
+    border: 1px solid #d9e3de;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.faq-question {
+    display: block;
+    width: 100%;
+    padding: 19px 22px;
+    border: none;
+    background: #ffffff;
+    color: #063e2e;
+    text-align: left;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.faq-question:hover {
+    background: #edf5f0;
+}
+
+.faq-question:focus-visible {
+    outline: 3px solid #287a58;
+    outline-offset: -3px;
+}
+
+.faq-question::after {
+    content: "+";
+    float: right;
+    font-size: 1.2rem;
+}
+
+.faq-question[aria-expanded="true"]::after {
+    content: "−";
+}
+
+.faq-answer {
+    padding: 0 22px 18px;
+    line-height: 1.7;
+}
+
+.faq-answer p {
+    margin: 0;
+}
+
+.faq-answer[hidden] {
+    display: none;
+}
+
+
