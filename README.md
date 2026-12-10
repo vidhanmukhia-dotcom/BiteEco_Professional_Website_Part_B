@@ -17,9 +17,14 @@ Website URL:https://vidhanmukhia-dotcom.github.io/PartB/BiteEco_Professional_Web
 
 
 
-## Google Analytics 4 – must be configured by the student
+## Google Analytics 4 
 Website was successfully  tested on google Analytics
 
 
 ## Prototype limitations
 Food offers, business names, prices, distances and collection times are fictional illustrative content. Forms display local demonstration messages only. There is no backend, account authentication, live inventory, real reservation, payment processing or data storage. Do not enter real personal or payment information.
+
+
+## AI acknowledgement
+The AI named chatgpt was used for brainstorming purposes and Chatgpt only gave me idea to write below that these are illustrative examples and all
+
