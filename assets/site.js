@@ -1,643 +1,313 @@
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener('DOMContentLoaded', () => {
 
-    /* =====================================================
-       1. MOBILE NAVIGATION
-    ===================================================== */
+  // ==========================================
+  // 1. MOBILE NAVIGATION
+  // ==========================================
 
-    const menuToggle = document.querySelector(".menu-toggle");
-    const navLinks = document.querySelector(".navlinks");
+  const toggle = document.querySelector('.menu-toggle');
+  const nav = document.querySelector('.navlinks');
 
-    if (menuToggle && navLinks) {
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
 
-        menuToggle.addEventListener("click", () => {
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      toggle.setAttribute(
+        'aria-label',
+        isOpen ? 'Close navigation menu' : 'Open navigation menu'
+      );
+    });
+  }
 
-            const isOpen = navLinks.classList.toggle("open");
+  // ==========================================
+  // 2. FOOD SEARCH AND FILTERING
+  // ==========================================
 
-            menuToggle.setAttribute(
-                "aria-expanded",
-                String(isOpen)
-            );
+  const searchInput = document.getElementById('offer-search');
+  const foodType = document.getElementById('food-type');
+  const area = document.getElementById('area');
 
-            menuToggle.setAttribute(
-                "aria-label",
-                isOpen ? "Close navigation menu" : "Open navigation menu"
-            );
-        });
+  const filterForm = document.getElementById('offer-filter-form');
+  const filterButton = document.getElementById('filter-btn');
+  const resetButton = document.getElementById('reset-filter');
+  const resetAgain = document.getElementById('reset-filter-again');
 
-        // Close mobile navigation after selecting a link
-        navLinks.querySelectorAll("a").forEach(link => {
+  const status = document.getElementById('offer-status');
+  const offerList = document.getElementById('offer-list');
+  const noResults = document.getElementById('no-results');
 
-            link.addEventListener("click", () => {
+  const selectionStatus = document.getElementById('selection-status');
 
-                navLinks.classList.remove("open");
+  const offers = Array.from(
+    document.querySelectorAll('#offer-list .offer')
+  );
 
-                menuToggle.setAttribute("aria-expanded", "false");
+  function normalise(value) {
+    return String(value || '').trim().toLowerCase();
+  }
 
-                menuToggle.setAttribute(
-                    "aria-label",
-                    "Open navigation menu"
-                );
+  function runFilter() {
 
-            });
+    if (!status || !offerList) return;
 
-        });
+    const keyword = normalise(searchInput?.value);
+    const selectedType = normalise(foodType?.value);
+    const selectedArea = normalise(area?.value);
 
-    }
+    let visibleCount = 0;
 
+    offers.forEach(card => {
 
-    /* =====================================================
-       2. ACTIVE NAVIGATION LINK
-    ===================================================== */
+      const searchableContent = normalise(
+        (card.dataset.search || '') + ' ' + card.textContent
+      );
 
-    const currentPage = window.location.pathname.split("/").pop()
-        || "index.html";
+      const cardType = normalise(card.dataset.type);
+      const cardArea = normalise(card.dataset.area);
 
-    document.querySelectorAll(".navlinks a").forEach(link => {
+      const matchesKeyword =
+        !keyword || searchableContent.includes(keyword);
 
-        const linkPage = link.getAttribute("href");
+      const matchesType =
+        !selectedType || cardType === selectedType;
 
-        if (linkPage === currentPage) {
+      const matchesArea =
+        !selectedArea || cardArea === selectedArea;
 
-            link.classList.add("active");
+      const matches =
+        matchesKeyword && matchesType && matchesArea;
 
-            link.setAttribute("aria-current", "page");
+      card.hidden = !matches;
 
-        }
+      if (matches) {
+        visibleCount++;
+      }
 
     });
 
+    // Update result count.
 
-    /* =====================================================
-       3. REUSABLE STATUS MESSAGE FUNCTION
-    ===================================================== */
+    status.textContent =
+      `Showing ${visibleCount} illustrative offer${visibleCount === 1 ? '' : 's'}.`;
 
-    function showMessage(element, message, type = "info") {
+    // Show an appropriate empty state.
 
-        if (!element) return;
-
-        element.textContent = message;
-
-        element.classList.remove(
-            "success",
-            "error",
-            "info"
-        );
-
-        element.classList.add(type);
-
-        element.setAttribute("role", "status");
-
-        element.setAttribute("aria-live", "polite");
-
+    if (noResults) {
+      noResults.hidden = visibleCount !== 0;
     }
 
+    offerList.hidden = visibleCount === 0;
 
-    /* =====================================================
-       4. FOOD SEARCH AND FILTERING
-    ===================================================== */
+    // Clear previous selection message when filtering.
 
-    const searchInput = document.getElementById("offer-search");
-    const foodType = document.getElementById("food-type");
-    const areaSelect = document.getElementById("area");
-    const filterButton = document.getElementById("filter-btn");
-    const resetButton = document.getElementById("reset-filter");
-    const resetAgain = document.getElementById("reset-filter-again");
-    const sortSelect = document.getElementById("sort-offers");
-
-    const offerStatus = document.getElementById("offer-status");
-    const offerList = document.getElementById("offer-list");
-    const noResults = document.getElementById("no-results");
-
-    const offerCards = offerList
-        ? Array.from(offerList.querySelectorAll(".offer"))
-        : [];
-
-
-    function runFilter() {
-
-        if (!offerList) return;
-
-        const searchTerm = searchInput
-            ? searchInput.value.trim().toLowerCase()
-            : "";
-
-        const selectedType = foodType
-            ? foodType.value
-            : "";
-
-        const selectedArea = areaSelect
-            ? areaSelect.value
-            : "";
-
-        let visibleCount = 0;
-
-        offerCards.forEach(card => {
-
-            const searchableText = (
-                card.dataset.search
-                || card.textContent
-                || ""
-            ).toLowerCase();
-
-            const cardType = card.dataset.type || "";
-            const cardArea = card.dataset.area || "";
-
-            const matchesSearch =
-                !searchTerm ||
-                searchableText.includes(searchTerm);
-
-            const matchesType =
-                !selectedType ||
-                cardType === selectedType;
-
-            const matchesArea =
-                !selectedArea ||
-                cardArea === selectedArea;
-
-            const shouldDisplay =
-                matchesSearch &&
-                matchesType &&
-                matchesArea;
-
-            card.hidden = !shouldDisplay;
-
-            if (shouldDisplay) {
-                visibleCount++;
-            }
-
-        });
-
-
-        // Display the number of matching offers
-        if (offerStatus) {
-
-            showMessage(
-                offerStatus,
-                `Showing ${visibleCount} illustrative food offer${visibleCount === 1 ? "" : "s"}.`,
-                "info"
-            );
-
-        }
-
-
-        // Display a helpful message when no offers match
-        if (noResults) {
-
-            noResults.hidden = visibleCount !== 0;
-
-        }
-
+    if (selectionStatus) {
+      selectionStatus.hidden = true;
+      selectionStatus.textContent = '';
     }
 
-
-    /* =====================================================
-       5. FILTER BUTTON
-    ===================================================== */
+    // Update button text.
 
     if (filterButton) {
-
-        filterButton.addEventListener("click", runFilter);
-
+      filterButton.textContent = 'Search offers';
     }
 
+  }
 
-    /* =====================================================
-       6. LIVE SEARCH
-    ===================================================== */
+  // Submit the search form.
+
+  if (filterForm) {
+    filterForm.addEventListener('submit', event => {
+      event.preventDefault();
+      runFilter();
+    });
+  }
+
+  // Search as the user types.
+
+  if (searchInput) {
+    searchInput.addEventListener('input', runFilter);
+  }
+
+  // Automatically update category and area filters.
+
+  [foodType, area].forEach(control => {
+
+    if (control) {
+      control.addEventListener('change', runFilter);
+    }
+
+  });
+
+  // ==========================================
+  // 3. CLEAR FILTERS
+  // ==========================================
+
+  function clearFilters() {
+
+    if (searchInput) searchInput.value = '';
+
+    if (foodType) foodType.value = '';
+
+    if (area) area.value = '';
+
+    if (selectionStatus) {
+      selectionStatus.hidden = true;
+      selectionStatus.textContent = '';
+    }
+
+    runFilter();
 
     if (searchInput) {
-
-        searchInput.addEventListener("input", runFilter);
-
+      searchInput.focus();
     }
 
+  }
 
-    /* =====================================================
-       7. FILTER DROPDOWNS
-    ===================================================== */
+  if (resetButton) {
+    resetButton.addEventListener('click', clearFilters);
+  }
 
-    [foodType, areaSelect].forEach(select => {
+  if (resetAgain) {
+    resetAgain.addEventListener('click', clearFilters);
+  }
 
-        if (select) {
+  // ==========================================
+  // 4. OFFER SELECTION FEEDBACK
+  // ==========================================
 
-            select.addEventListener("change", runFilter);
+  document.querySelectorAll('.reserve').forEach(button => {
 
-        }
+    button.addEventListener('click', () => {
+
+      const offerName =
+        button.dataset.offer || 'Example food offer';
+
+      if (selectionStatus) {
+
+        selectionStatus.textContent =
+          `${offerName} selected as a demonstration. ` +
+          'This selection does not create a reservation, payment or order.';
+
+        selectionStatus.hidden = false;
+
+        selectionStatus.scrollIntoView({
+          behavior: 'smooth',
+          block: 'nearest'
+        });
+
+      }
 
     });
 
+  });
 
-    /* =====================================================
-       8. RESET ALL FILTERS
-    ===================================================== */
+  // ==========================================
+  // 5. BUSINESS INTEREST FORM
+  // ==========================================
 
-    function resetFilters() {
+  const businessForm = document.getElementById('business-form');
+  const businessStatus = document.getElementById('biz-status');
 
-        if (searchInput) {
-            searchInput.value = "";
-        }
+  if (businessForm && businessStatus) {
 
-        if (foodType) {
-            foodType.value = "";
-        }
+    businessForm.addEventListener('submit', event => {
 
-        if (areaSelect) {
-            areaSelect.value = "";
-        }
+      event.preventDefault();
 
-        if (sortSelect) {
-            sortSelect.value = "";
-        }
+      businessStatus.textContent =
+        'Thank you for your interest in BiteEco. ' +
+        'This is a demonstration form and your information has not been sent or stored.';
 
-        offerCards.forEach(card => {
-
-            card.hidden = false;
-
-        });
-
-        if (noResults) {
-
-            noResults.hidden = true;
-
-        }
-
-        if (offerStatus) {
-
-            showMessage(
-                offerStatus,
-                `All ${offerCards.length} illustrative food offers are displayed.`,
-                "success"
-            );
-
-        }
-
-        sortOffers();
-
-    }
-
-
-    if (resetButton) {
-
-        resetButton.addEventListener("click", resetFilters);
-
-    }
-
-
-    /* =====================================================
-       9. SECOND RESET BUTTON
-       Used inside the no-results message
-    ===================================================== */
-
-    if (resetAgain && resetButton) {
-
-        resetAgain.addEventListener("click", () => {
-
-            resetButton.click();
-
-        });
-
-    }
-
-
-    /* =====================================================
-       10. SORT FOOD OFFERS
-    ===================================================== */
-
-    function sortOffers() {
-
-        if (!offerList || !sortSelect) return;
-
-        const sortValue = sortSelect.value;
-
-        const sortedCards = [...offerCards];
-
-        if (sortValue === "price-low") {
-
-            sortedCards.sort((a, b) => {
-
-                return Number(a.dataset.price || 0) -
-                    Number(b.dataset.price || 0);
-
-            });
-
-        }
-
-        else if (sortValue === "price-high") {
-
-            sortedCards.sort((a, b) => {
-
-                return Number(b.dataset.price || 0) -
-                    Number(a.dataset.price || 0);
-
-            });
-
-        }
-
-        else if (sortValue === "name") {
-
-            sortedCards.sort((a, b) => {
-
-                const nameA = (
-                    a.dataset.name || a.textContent
-                ).toLowerCase();
-
-                const nameB = (
-                    b.dataset.name || b.textContent
-                ).toLowerCase();
-
-                return nameA.localeCompare(nameB);
-
-            });
-
-        }
-
-        sortedCards.forEach(card => {
-
-            offerList.appendChild(card);
-
-        });
-
-    }
-
-
-    if (sortSelect) {
-
-        sortSelect.addEventListener("change", sortOffers);
-
-    }
-
-
-    /* =====================================================
-       11. DEMONSTRATION RESERVATION BUTTONS
-    ===================================================== */
-
-    document.querySelectorAll(".reserve").forEach(button => {
-
-        button.addEventListener("click", () => {
-
-            const offerName =
-                button.dataset.offer || "This food offer";
-
-            if (offerStatus) {
-
-                showMessage(
-                    offerStatus,
-                    `${offerName} selected. This is a demonstration only: no reservation or payment has been created.`,
-                    "info"
-                );
-
-            }
-
-        });
+      businessForm.reset();
 
     });
 
+  }
 
-    /* =====================================================
-       12. BUSINESS INTEREST FORM
-    ===================================================== */
+  // ==========================================
+  // 6. CONTACT FORM
+  // ==========================================
 
-    const businessForm = document.getElementById("business-form");
-    const businessStatus = document.getElementById("biz-status");
+  const contactForm = document.getElementById('contact-form');
+  const contactStatus = document.getElementById('contact-status');
 
-    if (businessForm) {
+  if (contactForm && contactStatus) {
 
-        businessForm.addEventListener("submit", event => {
+    contactForm.addEventListener('submit', event => {
 
-            event.preventDefault();
+      event.preventDefault();
 
-            if (!businessForm.checkValidity()) {
+      contactStatus.textContent =
+        'Thank you for your enquiry. This demonstration form is not connected to a messaging service. Your message has not been sent.';
 
-                businessForm.reportValidity();
-
-                return;
-
-            }
-
-            showMessage(
-                businessStatus,
-                "Thank you for your interest. This demonstration form is not connected to a submission service, so your details have not been sent.",
-                "success"
-            );
-
-            businessForm.reset();
-
-        });
-
-    }
-
-
-    /* =====================================================
-       13. CONTACT FORM
-    ===================================================== */
-
-    const contactForm = document.getElementById("contact-form");
-    const contactStatus = document.getElementById("contact-status");
-
-    if (contactForm) {
-
-        contactForm.addEventListener("submit", event => {
-
-            event.preventDefault();
-
-            if (!contactForm.checkValidity()) {
-
-                contactForm.reportValidity();
-
-                return;
-
-            }
-
-            showMessage(
-                contactStatus,
-                "Thank you for preparing a message. This demonstration form is not connected to an email service, so your message has not been sent.",
-                "success"
-            );
-
-            contactForm.reset();
-
-        });
-
-    }
-
-
-    /* =====================================================
-       14. DEMONSTRATION ACCOUNT FORM
-    ===================================================== */
-
-    const accountForm = document.getElementById("account-form");
-    const accountStatus = document.getElementById("account-status");
-
-    if (accountForm) {
-
-        accountForm.addEventListener("submit", event => {
-
-            event.preventDefault();
-
-            if (!accountForm.checkValidity()) {
-
-                accountForm.reportValidity();
-
-                return;
-
-            }
-
-            showMessage(
-                accountStatus,
-                "This is a demonstration account interface. Authentication is not connected and no account has been created.",
-                "info"
-            );
-
-            accountForm.reset();
-
-        });
-
-    }
-
-
-    /* =====================================================
-       15. FAQ ACCORDION
-       Works with elements using .faq-question
-    ===================================================== */
-
-    document.querySelectorAll(".faq-question").forEach(question => {
-
-        question.addEventListener("click", () => {
-
-            const answer = question.nextElementSibling;
-
-            if (!answer) return;
-
-            const isExpanded =
-                question.getAttribute("aria-expanded") === "true";
-
-            question.setAttribute(
-                "aria-expanded",
-                String(!isExpanded)
-            );
-
-            answer.hidden = isExpanded;
-
-        });
+      contactForm.reset();
 
     });
 
+  }
 
-    /* =====================================================
-       16. BLOG READING PROGRESS
-    ===================================================== */
+  // ==========================================
+  // 7. ACCOUNT DEMONSTRATION FORM
+  // ==========================================
 
-    const readingProgress =
-        document.getElementById("reading-progress");
+  const accountForm = document.getElementById('account-form');
+  const accountStatus = document.getElementById('account-status');
 
-    if (readingProgress) {
+  if (accountForm && accountStatus) {
 
-        function updateReadingProgress() {
+    accountForm.addEventListener('submit', event => {
 
-            const scrollableHeight =
-                document.documentElement.scrollHeight -
-                window.innerHeight;
+      event.preventDefault();
 
-            const progress = scrollableHeight > 0
-                ? (window.scrollY / scrollableHeight) * 100
-                : 0;
+      accountStatus.textContent =
+        'Account demonstration only. Authentication and account creation are not connected.';
 
-            readingProgress.style.width =
-                `${Math.min(100, Math.max(0, progress))}%`;
+      accountForm.reset();
 
-        }
+    });
 
-        window.addEventListener(
-            "scroll",
-            updateReadingProgress,
-            { passive: true }
-        );
+  }
 
-        updateReadingProgress();
+  // ==========================================
+  // 8. NEWSLETTER DEMONSTRATION
+  // ==========================================
 
-    }
+  const newsletterForm = document.getElementById('newsletter-form');
+  const newsletterStatus = document.getElementById('newsletter-status');
 
+  if (newsletterForm && newsletterStatus) {
 
-    /* =====================================================
-       17. CURRENT YEAR IN FOOTER
-    ===================================================== */
+    newsletterForm.addEventListener('submit', event => {
 
-    const currentYear = document.getElementById("current-year");
+      event.preventDefault();
 
-    if (currentYear) {
+      newsletterStatus.textContent =
+        'Thank you for your interest! This demonstration newsletter does not send or store subscriptions.';
 
-        currentYear.textContent = new Date().getFullYear();
+      newsletterForm.reset();
 
-    }
+    });
 
+  }
 
-    /* =====================================================
-       18. NEWSLETTER DEMONSTRATION FORM
-    ===================================================== */
+  // ==========================================
+  // 9. CURRENT YEAR
+  // ==========================================
 
-    const newsletterForm =
-        document.getElementById("newsletter-form");
+  document.querySelectorAll('[data-current-year]').forEach(element => {
 
-    const newsletterStatus =
-        document.getElementById("newsletter-status");
+    element.textContent = new Date().getFullYear();
 
-    if (newsletterForm) {
+  });
 
-        newsletterForm.addEventListener("submit", event => {
+  // ==========================================
+  // 10. INITIALISE FOOD LISTINGS
+  // ==========================================
 
-            event.preventDefault();
-
-            if (!newsletterForm.checkValidity()) {
-
-                newsletterForm.reportValidity();
-
-                return;
-
-            }
-
-            showMessage(
-                newsletterStatus,
-                "Thank you for your interest. Newsletter subscriptions are not connected in this demonstration.",
-                "info"
-            );
-
-            newsletterForm.reset();
-
-        });
-
-    }
-
-
-    /* =====================================================
-       19. BACK TO TOP BUTTON
-    ===================================================== */
-
-    const backToTop = document.getElementById("back-to-top");
-
-    if (backToTop) {
-
-        backToTop.addEventListener("click", () => {
-
-            window.scrollTo({
-                top: 0,
-                behavior: "smooth"
-            });
-
-        });
-
-    }
-
-
-    /* =====================================================
-       20. INITIALISE FOOD OFFER DISPLAY
-    ===================================================== */
-
-    if (offerList) {
-
-        runFilter();
-
-    }
+  if (offers.length > 0) {
+    runFilter();
+  }
 
 });
 
