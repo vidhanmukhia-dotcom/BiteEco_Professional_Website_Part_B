@@ -1,280 +1,498 @@
 
 <!DOCTYPE html>
 <html lang="en-GB">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>BiteEco Account | Demonstration User Interface</title>
+  <title>BiteEco Account | Customer Account Demonstration</title>
 
-    <meta name="description"
-        content="Explore the BiteEco account interface, a demonstration of a proposed user account experience for a sustainable surplus food marketplace.">
+  <meta name="description"
+    content="Explore the BiteEco customer account interface and proposed features for a future sustainable surplus food marketplace in Manchester.">
 
-    <meta name="keywords"
-        content="BiteEco account, food marketplace account, surplus food marketplace">
+  <meta name="keywords"
+    content="BiteEco account, customer account, surplus food marketplace, Manchester">
 
-    <meta name="author" content="BiteEco">
+  <meta name="theme-color" content="#063e2e">
 
-    <link rel="stylesheet" href="styles.css">
-    <script src="site.js" defer></script>
+  <link rel="canonical"
+    href="https://vidhanmukhia-dotcom.github.io/PartB/BiteEco_Professional_Website_Part_B/account.html">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZBELQB819M"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+    gtag('config', 'G-ZBELQB819M', {
+      send_page_view: true
+    });
+  </script>
+
+  <script src="site.js" defer></script>
 </head>
 
 <body>
 
-    <a class="skip-link" href="#main-content">Skip to main content</a>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <header class="site-header">
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
 
-        <div class="container nav-container">
+      <a href="index.html" class="logo">BiteEco</a>
 
-            <a href="index.html" class="logo">BiteEco</a>
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-navigation">
+        ☰
+      </button>
 
-            <button class="menu-toggle"
-                aria-label="Open navigation menu"
-                aria-expanded="false"
-                aria-controls="primary-navigation">
-                ☰
-            </button>
+      <nav
+        class="navlinks"
+        id="primary-navigation"
+        aria-label="Main navigation">
 
-            <nav class="navlinks"
-                id="primary-navigation"
-                aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="find-food.html">Find Food</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="about.html">About</a>
+        <a href="businesses.html">Businesses</a>
+        <a href="sustainability.html">Sustainability</a>
+        <a href="blog.html">Blog</a>
+        <a href="support.html">Support</a>
+        <a href="contact.html">Contact</a>
+        <a href="account.html" aria-current="page">Account</a>
 
-                <a href="index.html">Home</a>
-                <a href="find-food.html">Find Food</a>
-                <a href="how-it-works.html">How It Works</a>
-                <a href="about.html">About</a>
-                <a href="businesses.html">For Businesses</a>
-                <a href="sustainability.html">Sustainability</a>
-                <a href="blog.html">Blog</a>
-                <a href="support.html">Support</a>
-                <a href="contact.html">Contact</a>
-                <a href="account.html">Account</a>
+      </nav>
 
-            </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- HERO -->
+    <section class="page-hero">
+      <div class="container">
+
+        <span class="eyebrow">Your BiteEco experience</span>
+
+        <h1>Welcome to BiteEco</h1>
+
+        <p>
+          Explore the proposed customer account
+          experience for a marketplace designed
+          around affordable surplus food and
+          more responsible consumption.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- ACCOUNT INTRODUCTION -->
+    <section class="section">
+      <div class="container">
+
+        <div class="section-heading">
+
+          <span class="eyebrow">Customer account</span>
+
+          <h2>A simpler way to explore surplus food</h2>
+
+          <p>
+            A future BiteEco account could help
+            customers manage their preferences,
+            discover suitable food offers and
+            review their collection activity.
+          </p>
 
         </div>
 
-    </header>
+        <div class="card-grid">
 
+          <article class="info-card">
 
-    <main id="main-content">
-
-        <section class="page-hero">
-
-            <div class="container">
-
-                <p class="eyebrow">YOUR BITEECO EXPERIENCE</p>
-
-                <h1>Account Interface Demonstration</h1>
-
-                <p>
-                    Explore how a future BiteEco account
-                    interface could provide a more organised
-                    consumer experience.
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <section class="section">
-
-            <div class="container">
-
-                <div class="section-heading">
-
-                    <h2>Welcome to BiteEco</h2>
-
-                    <p>
-                        This page demonstrates a proposed
-                        account interface. User authentication
-                        is not connected.
-                    </p>
-
-                </div>
-
-
-                <form id="account-form" class="contact-form">
-
-                    <div class="form-group">
-
-                        <label for="account-email">
-                            Email address
-                        </label>
-
-                        <input
-                            type="email"
-                            id="account-email"
-                            name="account-email"
-                            placeholder="Enter your email address"
-                            required>
-
-                    </div>
-
-
-                    <div class="form-group">
-
-                        <label for="account-password">
-                            Password
-                        </label>
-
-                        <input
-                            type="password"
-                            id="account-password"
-                            name="account-password"
-                            placeholder="Enter a demonstration password"
-                            required
-                            minlength="6">
-
-                    </div>
-
-
-                    <button type="submit" class="btn btn-primary">
-                        Demonstrate Sign In
-                    </button>
-
-
-                    <p id="account-status"
-                        class="form-status"
-                        role="status"
-                        aria-live="polite">
-                    </p>
-
-                </form>
-
-
-                <p class="form-note">
-                    This is a front-end demonstration only.
-                    Do not enter a real password. No authentication
-                    takes place and the form does not connect
-                    to a user database.
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <section class="section section-alt">
-
-            <div class="container">
-
-                <div class="section-heading">
-
-                    <h2>Potential Features of a Future Account</h2>
-
-                    <p>
-                        A fully developed BiteEco platform
-                        could provide additional account
-                        features such as:
-                    </p>
-
-                </div>
-
-                <div class="card-grid">
-
-                    <article class="info-card">
-
-                        <h3>Saved Food Offers</h3>
-
-                        <p>
-                            Allow consumers to save interesting
-                            food offers for later review.
-                        </p>
-
-                    </article>
-
-                    <article class="info-card">
-
-                        <h3>Collection History</h3>
-
-                        <p>
-                            Provide access to previous
-                            reservations and collection
-                            information.
-                        </p>
-
-                    </article>
-
-                    <article class="info-card">
-
-                        <h3>Personal Preferences</h3>
-
-                        <p>
-                            Allow users to manage food
-                            preferences and relevant
-                            dietary information.
-                        </p>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <section class="section">
-
-            <div class="container">
-
-                <div class="cta-panel">
-
-                    <h2>Explore BiteEco Without an Account</h2>
-
-                    <p>
-                        Visitors can browse the demonstration
-                        marketplace without registering.
-                    </p>
-
-                    <a href="find-food.html" class="btn btn-primary">
-                        Browse Food Offers
-                    </a>
-
-                    <a href="support.html" class="btn btn-secondary">
-                        Get Support
-                    </a>
-
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <footer class="site-footer">
-
-        <div class="container">
+            <h3>Personal preferences</h3>
 
             <p>
-                <strong>BiteEco</strong> |
-                Sustainable Surplus Food Marketplace Concept
+              Customers could save preferred
+              neighbourhoods, food categories
+              and dietary preferences.
             </p>
 
-            <p>Manchester, United Kingdom</p>
+          </article>
 
-            <p>
-                <a href="about.html">About</a> |
-                <a href="blog.html">Blog</a> |
-                <a href="contact.html">Contact</a> |
-                <a href="support.html">Support</a>
-            </p>
+          <article class="info-card">
+
+            <h3>Saved food offers</h3>
 
             <p>
-                © <span id="current-year"></span> BiteEco.
-                Academic demonstration website.
+              A future account could allow users
+              to save interesting offers and
+              revisit them later.
             </p>
+
+          </article>
+
+          <article class="info-card">
+
+            <h3>Collection history</h3>
+
+            <p>
+              Customers could review previous
+              orders and collection details
+              through a secure account dashboard.
+            </p>
+
+          </article>
 
         </div>
 
-    </footer>
+      </div>
+    </section>
+
+    <!-- ACCOUNT FORM -->
+    <section class="section section-alt">
+      <div class="container">
+
+        <div class="grid-2">
+
+          <div class="article-content">
+
+            <span class="eyebrow">Account demonstration</span>
+
+            <h2>Explore the sign-in interface</h2>
+
+            <p>
+              This section demonstrates how a
+              customer sign-in experience could
+              appear on the future BiteEco platform.
+            </p>
+
+            <h3>Designed with usability in mind</h3>
+
+            <p>
+              The interface uses clearly labelled
+              fields, straightforward instructions
+              and visible feedback to support
+              a simple user journey.
+            </p>
+
+            <p>
+              A fully operational platform would
+              require secure authentication,
+              protected data storage, appropriate
+              privacy controls and account recovery.
+            </p>
+
+            <div class="form-note">
+              <strong>Prototype notice:</strong>
+              This is not a real login system.
+              Do not enter your actual password
+              or confidential information.
+            </div>
+
+          </div>
+
+          <div class="card">
+
+            <form
+              id="account-form"
+              class="contact-form"
+              novalidate>
+
+              <h2>Customer sign in</h2>
+
+              <p>
+                Enter fictional demonstration
+                details to explore the interface.
+              </p>
+
+              <div class="form-group">
+
+                <label for="account-email">
+                  Email address
+                </label>
+
+                <input
+                  type="email"
+                  id="account-email"
+                  name="email"
+                  placeholder="demo@example.com"
+                  autocomplete="off"
+                  maxlength="120"
+                  required>
+
+              </div>
+
+              <div class="form-group">
+
+                <label for="account-password">
+                  Demonstration password
+                </label>
+
+                <input
+                  type="password"
+                  id="account-password"
+                  name="password"
+                  placeholder="Enter a fictional password"
+                  autocomplete="new-password"
+                  minlength="6"
+                  maxlength="64"
+                  required>
+
+              </div>
+
+              <button
+                type="submit"
+                class="btn btn-primary">
+                Try demonstration
+              </button>
+
+              <p
+                id="account-status"
+                class="form-status"
+                role="status"
+                aria-live="polite"
+                tabindex="-1">
+              </p>
+
+              <p class="form-note">
+                No account will be created.
+                Your entered details will not
+                be sent to a server or stored
+                by this demonstration form.
+              </p>
+
+            </form>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FUTURE ACCOUNT FEATURES -->
+    <section class="section">
+      <div class="container">
+
+        <div class="section-heading">
+
+          <span class="eyebrow">Future platform features</span>
+
+          <h2>What could a BiteEco account offer?</h2>
+
+          <p>
+            These features describe the proposed
+            direction of the platform rather than
+            functions currently available.
+          </p>
+
+        </div>
+
+        <div class="card-grid">
+
+          <article class="info-card">
+
+            <h3>Personalised discovery</h3>
+
+            <p>
+              Recommendations could reflect
+              a customer's preferred food types,
+              budget and collection locations.
+            </p>
+
+          </article>
+
+          <article class="info-card">
+
+            <h3>Order management</h3>
+
+            <p>
+              Customers could access booking
+              confirmations, collection instructions
+              and order updates.
+            </p>
+
+          </article>
+
+          <article class="info-card">
+
+            <h3>Responsible consumption</h3>
+
+            <p>
+              A future dashboard could display
+              verified information about a
+              customer's participation in
+              surplus food recovery.
+            </p>
+
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="section section-alt">
+      <div class="container">
+
+        <div class="cta-panel">
+
+          <h2>Start exploring BiteEco</h2>
+
+          <p>
+            You can explore the example food
+            listings without creating an account.
+          </p>
+
+          <a href="find-food.html" class="button">
+            Explore Food Listings
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <div class="container">
+
+      <div class="footer-grid">
+
+        <div>
+
+          <h2>BiteEco</h2>
+
+          <p>
+            Exploring affordable surplus food and
+            sustainable food choices in Manchester.
+          </p>
+
+        </div>
+
+        <div>
+
+          <h3>Explore</h3>
+
+          <ul class="footer-links">
+            <li><a href="find-food.html">Find Food</a></li>
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="sustainability.html">Sustainability</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+
+        </div>
+
+        <div>
+
+          <h3>Information</h3>
+
+          <ul class="footer-links">
+            <li><a href="about.html">About</a></li>
+            <li><a href="businesses.html">Businesses</a></li>
+            <li><a href="support.html">Support</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+
+        <p>
+          &copy; <span id="current-year"></span>
+          BiteEco. Academic project prototype.
+        </p>
+
+      </div>
+
+    </div>
+
+  </footer>
+
+  <!-- SCRIPTED CUSTOMER ASSISTANT -->
+  <button
+    type="button"
+    class="chat-launcher"
+    id="chat-launcher"
+    aria-label="Open BiteEco customer assistant"
+    aria-controls="chat-panel"
+    aria-expanded="false">
+    💬
+  </button>
+
+  <section
+    class="chat-panel"
+    id="chat-panel"
+    aria-label="BiteEco customer assistant"
+    hidden>
+
+    <div class="chat-header">
+
+      <h3>BiteEco Assistant</h3>
+
+      <button
+        type="button"
+        class="chat-close"
+        id="chat-close"
+        aria-label="Close assistant">
+        ×
+      </button>
+
+    </div>
+
+    <div
+      class="chat-messages"
+      id="chat-messages"
+      aria-live="polite">
+
+      <div class="chat-message">
+        Hello! I can answer basic questions about
+        BiteEco, example food listings and
+        business participation. I am a scripted
+        academic prototype.
+      </div>
+
+    </div>
+
+    <form class="chat-form" id="chat-form">
+
+      <label class="sr-only" for="chat-input">
+        Type your question
+      </label>
+
+      <input
+        type="text"
+        id="chat-input"
+        name="question"
+        placeholder="Ask BiteEco..."
+        maxlength="300"
+        required>
+
+      <button type="submit" class="btn">Send</button>
+
+    </form>
+
+  </section>
 
 </body>
 </html>
+
 
