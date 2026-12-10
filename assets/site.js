@@ -1,8 +1,7 @@
 
 /* =========================================================
-   BITE ECO - SITE JAVASCRIPT
-   Part C: Analytics, UX and Marketing Technology
-   GA4 Measurement ID: G-ZBELQB819M
+   BITEECO - MAIN WEBSITE JAVASCRIPT
+   Academic marketplace prototype
    ========================================================= */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -13,33 +12,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const GA_ID = 'G-ZBELQB819M';
 
-  /**
-   * Sends an event to GA4 if the Google tag is available.
-   * The event is not sent if GA4 has not loaded.
-   */
-  function trackEvent(eventName, parameters = {}) {
-    if (typeof window.gtag === 'function') {
-      window.gtag('event', eventName, {
-        ...parameters,
-        page_title: document.title,
-        page_location: window.location.href
-      });
-    }
-  }
-
-  // Expose a small analytics helper for future page components.
   window.biteEcoAnalytics = {
-    track: trackEvent
+    track(eventName, parameters = {}) {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, {
+          ...parameters,
+          page_title: document.title,
+          page_location: window.location.href
+        });
+      }
+    }
   };
+
 
   /* =======================================================
      2. MOBILE NAVIGATION
      ======================================================= */
 
   const menuToggle = document.querySelector('.menu-toggle');
-  const navigation = document.querySelector(
-    '.navlinks, .nav-links'
-  );
+  const navigation = document.querySelector('.navlinks');
 
   function closeNavigation() {
     if (!menuToggle || !navigation) return;
@@ -50,637 +41,839 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (menuToggle && navigation) {
+
     menuToggle.addEventListener('click', () => {
+
       const isOpen = navigation.classList.toggle('open');
 
       menuToggle.setAttribute('aria-expanded', String(isOpen));
+
       menuToggle.setAttribute(
         'aria-label',
         isOpen ? 'Close navigation menu' : 'Open navigation menu'
       );
 
-      trackEvent('navigation_menu_toggle', {
-        menu_state: isOpen ? 'opened' : 'closed'
+      window.biteEcoAnalytics.track('navigation_toggle', {
+        navigation_state: isOpen ? 'open' : 'closed'
       });
+
     });
 
     navigation.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        closeNavigation();
-
-        trackEvent('navigation_link_click', {
-          link_text: link.textContent.trim(),
-          link_url: link.href
-        });
-      });
-    });
-
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' &&
-          navigation.classList.contains('open')) {
-        closeNavigation();
-        menuToggle.focus();
-      }
+      link.addEventListener('click', closeNavigation);
     });
 
     document.addEventListener('click', event => {
+
       if (
-        navigation.classList.contains('open') &&
         !navigation.contains(event.target) &&
         !menuToggle.contains(event.target)
       ) {
         closeNavigation();
       }
+
     });
+
+    document.addEventListener('keydown', event => {
+
+      if (event.key === 'Escape') {
+        closeNavigation();
+      }
+
+    });
+
   }
 
+
   /* =======================================================
-     3. CURRENT YEAR
+     3. AUTOMATIC COPYRIGHT YEAR
      ======================================================= */
 
   const currentYear = new Date().getFullYear();
 
   document.querySelectorAll(
-    '[data-current-year], #current-year'
+    '#current-year, [data-current-year]'
   ).forEach(element => {
     element.textContent = currentYear;
   });
 
+
   /* =======================================================
-     4. FOOD SEARCH AND FILTERING
+     4. ACCESSIBLE FORM STATUS HELPER
      ======================================================= */
 
-  const offerList = document.querySelector('#offer-list');
-  const searchInput = document.querySelector('#offer-search');
-  const foodType = document.querySelector('#food-type');
-  const areaSelect = document.querySelector('#area');
+  function showStatus(element, message, success = true) {
 
-  const filterForm = document.querySelector('#offer-filter-form');
-  const filterButton = document.querySelector('#filter-btn');
-  const resetButton = document.querySelector('#reset-filter');
-  const resetAgainButton = document.querySelector('#reset-filter-again');
+    if (!element) return;
 
-  const offerStatus = document.querySelector('#offer-status');
-  const noResults = document.querySelector('#no-results');
+    element.textContent = message;
 
-  const offerCards = offerList
-    ? Array.from(offerList.querySelectorAll('.offer'))
-    : [];
+    element.classList.remove(
+      'success',
+      'error',
+      'is-success',
+      'is-error'
+    );
 
-  function normalise(value) {
-    return String(value || '').trim().toLowerCase();
+    element.classList.add(
+      success ? 'success' : 'error'
+    );
+
+    element.setAttribute('role', 'status');
+    element.setAttribute('aria-live', 'polite');
+
   }
 
-  function updateOfferResults() {
-    if (!offerList) return;
 
-    const searchTerm = normalise(searchInput?.value);
-    const selectedType = normalise(foodType?.value);
-    const selectedArea = normalise(areaSelect?.value);
+  /* =======================================================
+     5. FOOD LISTING SEARCH AND FILTER
+     ======================================================= */
 
-    let visibleCount = 0;
+  const offerList = document.getElementById('offer-list');
 
-    offerCards.forEach(card => {
-      const searchableText = normalise(
-        (card.dataset.search || '') + ' ' + card.textContent
-      );
+  if (offerList) {
 
-      const category = normalise(card.dataset.category);
-      const area = normalise(card.dataset.area);
+    const filterForm = document.getElementById('offer-filter-form');
 
-      const matchesSearch =
-        !searchTerm || searchableText.includes(searchTerm);
+    const searchInput = document.getElementById('offer-search');
 
-      const matchesType =
-        !selectedType ||
-        selectedType === 'all' ||
-        category === selectedType;
+    const foodType = document.getElementById('food-type');
 
-      const matchesArea =
-        !selectedArea ||
-        selectedArea === 'all' ||
-        area === selectedArea;
+    const areaSelect = document.getElementById('area');
 
-      const isVisible =
-        matchesSearch && matchesType && matchesArea;
+    const offerStatus = document.getElementById('offer-status');
 
-      card.hidden = !isVisible;
+    const noResults = document.getElementById('no-results');
 
-      if (isVisible) visibleCount++;
+    const filterButton = document.getElementById('filter-btn');
+
+    const resetButtons = [
+      document.getElementById('reset-filter'),
+      document.getElementById('reset-filter-again')
+    ].filter(Boolean);
+
+    const offers = Array.from(
+      offerList.querySelectorAll('.offer')
+    );
+
+    function filterOffers() {
+
+      const searchTerm = searchInput
+        ? searchInput.value.trim().toLowerCase()
+        : '';
+
+      const selectedType = foodType
+        ? foodType.value.toLowerCase()
+        : 'all';
+
+      const selectedArea = areaSelect
+        ? areaSelect.value.toLowerCase()
+        : 'all';
+
+      let visibleCount = 0;
+
+      offers.forEach(offer => {
+
+        const category = (
+          offer.dataset.category || ''
+        ).toLowerCase();
+
+        const area = (
+          offer.dataset.area || ''
+        ).toLowerCase();
+
+        const searchableText = (
+          offer.dataset.search ||
+          offer.textContent ||
+          ''
+        ).toLowerCase();
+
+        const matchesSearch =
+          !searchTerm ||
+          searchableText.includes(searchTerm);
+
+        const matchesType =
+          selectedType === 'all' ||
+          selectedType === '' ||
+          category === selectedType;
+
+        const matchesArea =
+          selectedArea === 'all' ||
+          selectedArea === '' ||
+          area === selectedArea;
+
+        const isVisible =
+          matchesSearch &&
+          matchesType &&
+          matchesArea;
+
+        offer.hidden = !isVisible;
+
+        if (isVisible) {
+          visibleCount++;
+        }
+
+      });
+
+      if (noResults) {
+        noResults.hidden = visibleCount !== 0;
+      }
+
+      if (offerStatus) {
+
+        showStatus(
+          offerStatus,
+          `${visibleCount} illustrative offer${visibleCount === 1 ? '' : 's'} found.`,
+          true
+        );
+
+      }
+
+      window.biteEcoAnalytics.track('food_filter', {
+        search_term: searchTerm || 'none',
+        food_category: selectedType,
+        selected_area: selectedArea,
+        visible_offers: visibleCount
+      });
+
+    }
+
+    if (filterForm) {
+
+      filterForm.addEventListener('submit', event => {
+        event.preventDefault();
+        filterOffers();
+      });
+
+    }
+
+    if (filterButton && !filterForm) {
+      filterButton.addEventListener('click', filterOffers);
+    }
+
+    if (searchInput) {
+
+      searchInput.addEventListener('input', filterOffers);
+
+    }
+
+    if (foodType) {
+      foodType.addEventListener('change', filterOffers);
+    }
+
+    if (areaSelect) {
+      areaSelect.addEventListener('change', filterOffers);
+    }
+
+    resetButtons.forEach(button => {
+
+      button.addEventListener('click', () => {
+
+        if (searchInput) searchInput.value = '';
+
+        if (foodType) foodType.value = 'all';
+
+        if (areaSelect) areaSelect.value = 'all';
+
+        filterOffers();
+
+        window.biteEcoAnalytics.track('food_filter_reset');
+
+      });
+
+    });
+
+    // Initial listing state
+    offers.forEach(offer => {
+      offer.hidden = false;
     });
 
     if (noResults) {
-      noResults.hidden = visibleCount !== 0;
+      noResults.hidden = true;
     }
 
-    if (offerStatus) {
-      offerStatus.textContent =
-        visibleCount === 1
-          ? '1 illustrative food offer found.'
-          : `${visibleCount} illustrative food offers found.`;
-
-      offerStatus.setAttribute('role', 'status');
-      offerStatus.setAttribute('aria-live', 'polite');
-    }
-
-    return visibleCount;
   }
 
-  if (filterForm) {
-    filterForm.addEventListener('submit', event => {
-      event.preventDefault();
-
-      const count = updateOfferResults();
-
-      trackEvent('food_offer_search', {
-        search_term: searchInput?.value || '',
-        food_type: foodType?.value || 'all',
-        food_area: areaSelect?.value || 'all',
-        results_count: count
-      });
-    });
-  }
-
-  if (filterButton && !filterForm) {
-    filterButton.addEventListener('click', () => {
-      const count = updateOfferResults();
-
-      trackEvent('food_offer_search', {
-        search_term: searchInput?.value || '',
-        food_type: foodType?.value || 'all',
-        food_area: areaSelect?.value || 'all',
-        results_count: count
-      });
-    });
-  }
-
-  // Live filtering while typing or changing dropdowns.
-  [searchInput, foodType, areaSelect].forEach(element => {
-    if (!element) return;
-
-    element.addEventListener('input', updateOfferResults);
-    element.addEventListener('change', updateOfferResults);
-  });
-
-  function resetFilters() {
-    if (searchInput) searchInput.value = '';
-    if (foodType) foodType.value = 'all';
-    if (areaSelect) areaSelect.value = 'all';
-
-    updateOfferResults();
-
-    if (searchInput) searchInput.focus();
-
-    trackEvent('food_filters_reset');
-  }
-
-  [resetButton, resetAgainButton].forEach(button => {
-    if (button) {
-      button.addEventListener('click', resetFilters);
-    }
-  });
-
-  if (offerList) {
-    updateOfferResults();
-  }
 
   /* =======================================================
-     5. FOOD OFFER SELECTION
+     6. DEMONSTRATION FOOD SELECTION
      ======================================================= */
 
   document.querySelectorAll('.reserve').forEach(button => {
+
     button.addEventListener('click', () => {
+
       const offer = button.closest('.offer');
 
-      const offerName =
-        offer?.querySelector('h3')?.textContent.trim() ||
-        'Selected food offer';
+      const offerName = offer
+        ? (
+            offer.querySelector('h3')?.textContent ||
+            'Example food offer'
+          ).trim()
+        : 'Example food offer';
+
+      const feedback = offer
+        ? offer.querySelector('.selection-feedback')
+        : null;
 
       const message =
-        'This is an academic demonstration. No reservation, ' +
-        'payment or food collection has been made.';
-
-      const feedback =
-        offer?.querySelector('.selection-feedback') ||
-        document.querySelector('#selection-status') ||
-        offerStatus;
+        'Demonstration only: this offer has not been reserved or purchased.';
 
       if (feedback) {
-        feedback.textContent = `${offerName}: ${message}`;
-        feedback.setAttribute('role', 'status');
-        feedback.setAttribute('aria-live', 'polite');
+        showStatus(feedback, message, true);
+      } else {
+        window.alert(message);
       }
 
-      trackEvent('illustrative_offer_selected', {
+      window.biteEcoAnalytics.track('offer_selection_demo', {
         offer_name: offerName
       });
+
     });
+
   });
 
+
   /* =======================================================
-     6. BUSINESS ENQUIRY FORM
+     7. BUSINESS ENQUIRY FORM
      ======================================================= */
 
-  const businessForm = document.querySelector('#business-form');
-  const businessStatus = document.querySelector('#biz-status');
+  const businessForm = document.getElementById('business-form');
 
   if (businessForm) {
+
     businessForm.addEventListener('submit', event => {
+
       event.preventDefault();
 
       if (!businessForm.reportValidity()) return;
 
-      if (businessStatus) {
-        businessStatus.textContent =
-          'Thank you for your interest in BiteEco. ' +
-          'This academic prototype does not transmit or store ' +
-          'your information. No enquiry has been sent.';
-        businessStatus.setAttribute('role', 'status');
-        businessStatus.setAttribute('aria-live', 'polite');
-      }
+      const status = document.getElementById('biz-status');
 
-      trackEvent('business_demo_form_completed', {
-        form_name: 'business_enquiry'
+      showStatus(
+        status,
+        'Demonstration complete. Your business enquiry has not been sent or stored.',
+        true
+      );
+
+      window.biteEcoAnalytics.track('business_enquiry_demo', {
+        enquiry_type: 'business_interest'
       });
 
       businessForm.reset();
+
     });
+
   }
 
+
   /* =======================================================
-     7. CONTACT FORM
+     8. CONTACT FORM
      ======================================================= */
 
-  const contactForm = document.querySelector('#contact-form');
-  const contactStatus = document.querySelector('#contact-status');
+  const contactForm = document.getElementById('contact-form');
 
   if (contactForm) {
+
     contactForm.addEventListener('submit', event => {
+
       event.preventDefault();
 
       if (!contactForm.reportValidity()) return;
 
-      if (contactStatus) {
-        contactStatus.textContent =
-          'Thank you for completing the contact form. ' +
-          'This is a demonstration only; your message ' +
-          'has not been transmitted or stored.';
-        contactStatus.setAttribute('role', 'status');
-        contactStatus.setAttribute('aria-live', 'polite');
-      }
+      const status = document.getElementById('contact-status');
 
-      trackEvent('contact_demo_form_completed', {
-        form_name: 'contact'
+      const reason = document.getElementById(
+        'contact-reason'
+      )?.value || 'unspecified';
+
+      showStatus(
+        status,
+        'Demonstration complete. Your message has not been sent or stored.',
+        true
+      );
+
+      window.biteEcoAnalytics.track('contact_form_demo', {
+        enquiry_category: reason
       });
 
       contactForm.reset();
+
     });
+
   }
 
+
   /* =======================================================
-     8. ACCOUNT DEMONSTRATION FORM
+     9. ACCOUNT SIGN-IN DEMONSTRATION
      ======================================================= */
 
-  const accountForm = document.querySelector('#account-form');
-  const accountStatus = document.querySelector('#account-status');
+  const accountForm = document.getElementById('account-form');
 
   if (accountForm) {
+
     accountForm.addEventListener('submit', event => {
+
       event.preventDefault();
 
       if (!accountForm.reportValidity()) return;
 
-      if (accountStatus) {
-        accountStatus.textContent =
-          'This is a demonstration interface only. ' +
-          'No account has been created and no authentication ' +
-          'has taken place. Do not enter a real password.';
-        accountStatus.setAttribute('role', 'status');
-        accountStatus.setAttribute('aria-live', 'polite');
-      }
+      const status = document.getElementById('account-status');
 
-      trackEvent('account_demo_form_completed', {
-        form_name: 'account_demo'
+      showStatus(
+        status,
+        'Demonstration complete. No account was created and no login took place.',
+        true
+      );
+
+      window.biteEcoAnalytics.track('account_demo_attempt', {
+        interaction_type: 'demo_sign_in'
       });
 
       accountForm.reset();
+
     });
+
   }
 
+
   /* =======================================================
-     9. NEWSLETTER DEMONSTRATION FORM
+     10. NEWSLETTER DEMONSTRATION FORMS
      ======================================================= */
 
-  const newsletterForm =
-    document.querySelector('#newsletter-form');
+  document.querySelectorAll(
+    '#newsletter-form, .newsletter-form'
+  ).forEach(form => {
 
-  const newsletterStatus =
-    document.querySelector('#newsletter-status');
+    form.addEventListener('submit', event => {
 
-  if (newsletterForm) {
-    newsletterForm.addEventListener('submit', event => {
       event.preventDefault();
 
-      if (!newsletterForm.reportValidity()) return;
+      if (!form.reportValidity()) return;
 
-      if (newsletterStatus) {
-        newsletterStatus.textContent =
-          'Thank you for your interest in BiteEco. ' +
-          'This prototype does not store email addresses ' +
-          'or send newsletters. You have not been subscribed.';
-        newsletterStatus.setAttribute('role', 'status');
-        newsletterStatus.setAttribute('aria-live', 'polite');
-      }
+      const status =
+        form.querySelector('.form-status') ||
+        form.querySelector('[role="status"]');
 
-      trackEvent('newsletter_demo_form_completed', {
-        form_name: 'newsletter_demo'
-      });
+      showStatus(
+        status,
+        'Thank you for trying the demonstration. No subscription has been created.',
+        true
+      );
 
-      newsletterForm.reset();
+      window.biteEcoAnalytics.track('newsletter_signup_demo');
+
+      form.reset();
+
     });
-  }
+
+  });
+
 
   /* =======================================================
-     10. FAQ ACCORDION
+     11. FAQ ACCORDION
      ======================================================= */
 
   document.querySelectorAll('.faq-question').forEach(button => {
-    const answerId = button.getAttribute('aria-controls');
-
-    const answer = answerId
-      ? document.getElementById(answerId)
-      : button.nextElementSibling;
-
-    if (!answer) return;
-
-    button.setAttribute(
-      'aria-expanded',
-      String(!answer.hidden)
-    );
 
     button.addEventListener('click', () => {
-      const currentlyOpen =
+
+      const answerId = button.getAttribute('aria-controls');
+
+      let answer = answerId
+        ? document.getElementById(answerId)
+        : null;
+
+      // Fallback: use the next sibling if no ID is supplied
+      if (!answer) {
+        answer = button.nextElementSibling;
+      }
+
+      if (!answer) return;
+
+      const isExpanded =
         button.getAttribute('aria-expanded') === 'true';
-
-      // Close other FAQ answers in the same FAQ list.
-      const parent = button.closest('.faq-list') || document;
-
-      parent.querySelectorAll('.faq-question').forEach(otherButton => {
-        if (otherButton === button) return;
-
-        const otherId = otherButton.getAttribute('aria-controls');
-        const otherAnswer = otherId
-          ? document.getElementById(otherId)
-          : otherButton.nextElementSibling;
-
-        otherButton.setAttribute('aria-expanded', 'false');
-
-        if (otherAnswer) otherAnswer.hidden = true;
-      });
 
       button.setAttribute(
         'aria-expanded',
-        String(!currentlyOpen)
+        String(!isExpanded)
       );
 
-      answer.hidden = currentlyOpen;
+      answer.hidden = isExpanded;
 
-      trackEvent('faq_interaction', {
-        faq_question: button.textContent.trim(),
-        faq_action: currentlyOpen ? 'closed' : 'opened'
-      });
-    });
-  });
+      const indicator = button.querySelector('span');
 
-  /* =======================================================
-     11. INTERNAL AND EXTERNAL LINK INTERACTIONS
-     ======================================================= */
-
-  document.querySelectorAll('a[href]').forEach(link => {
-    link.addEventListener('click', () => {
-      const url = new URL(link.href, window.location.href);
-
-      // Track outbound links only.
-      if (url.origin !== window.location.origin) {
-        trackEvent('outbound_link_click', {
-          link_url: link.href,
-          link_text: link.textContent.trim()
-        });
+      if (indicator) {
+        indicator.textContent = isExpanded ? '+' : '−';
       }
+
+      window.biteEcoAnalytics.track('faq_interaction', {
+        question: button.textContent.trim(),
+        interaction: isExpanded ? 'collapse' : 'expand'
+      });
+
     });
+
   });
 
+
   /* =======================================================
-     12. BITE ECO CUSTOMER ASSISTANT
-     Scripted academic prototype - not a live AI service.
+     12. CHATBOT ELEMENTS
      ======================================================= */
 
-  const chatLauncher = document.querySelector('#chat-launcher');
-  const chatPanel = document.querySelector('#chat-panel');
-  const chatClose = document.querySelector('#chat-close');
-  const chatForm = document.querySelector('#chat-form');
-  const chatInput = document.querySelector('#chat-input');
-  const chatMessages = document.querySelector('#chat-messages');
+  const chatLauncher = document.getElementById('chat-launcher');
 
-  function addChatMessage(message, sender = 'assistant') {
+  const chatPanel = document.getElementById('chat-panel');
+
+  const chatClose = document.getElementById('chat-close');
+
+  const chatForm = document.getElementById('chat-form');
+
+  const chatInput = document.getElementById('chat-input');
+
+  const chatMessages = document.getElementById('chat-messages');
+
+
+  /* =======================================================
+     13. CHATBOT OPEN AND CLOSE
+     ======================================================= */
+
+  function openChat() {
+
+    if (!chatPanel) return;
+
+    chatPanel.hidden = false;
+
+    if (chatLauncher) {
+      chatLauncher.setAttribute('aria-expanded', 'true');
+    }
+
+    if (chatInput) {
+      chatInput.focus();
+    }
+
+    window.biteEcoAnalytics.track('chatbot_open');
+
+  }
+
+  function closeChat() {
+
+    if (!chatPanel) return;
+
+    chatPanel.hidden = true;
+
+    if (chatLauncher) {
+      chatLauncher.setAttribute('aria-expanded', 'false');
+      chatLauncher.focus();
+    }
+
+  }
+
+  if (chatLauncher && chatPanel) {
+
+    chatLauncher.addEventListener('click', () => {
+
+      if (chatPanel.hidden) {
+        openChat();
+      } else {
+        closeChat();
+      }
+
+    });
+
+  }
+
+  if (chatClose) {
+    chatClose.addEventListener('click', closeChat);
+  }
+
+  document.addEventListener('keydown', event => {
+
+    if (
+      event.key === 'Escape' &&
+      chatPanel &&
+      !chatPanel.hidden
+    ) {
+      closeChat();
+    }
+
+  });
+
+
+  /* =======================================================
+     14. CHATBOT MESSAGE DISPLAY
+     ======================================================= */
+
+  function addChatMessage(message, sender = 'bot') {
+
     if (!chatMessages) return;
 
     const messageElement = document.createElement('div');
 
     messageElement.className =
       sender === 'user'
-        ? 'chat-message user'
-        : 'chat-message';
+        ? 'chat-message user-message'
+        : 'chat-message bot-message';
 
+    // textContent prevents user input being interpreted as HTML
     messageElement.textContent = message;
 
     chatMessages.appendChild(messageElement);
+
     chatMessages.scrollTop = chatMessages.scrollHeight;
+
   }
 
-  function getAssistantResponse(question) {
-    const query = normalise(question);
+
+  /* =======================================================
+     15. SCRIPTED CHATBOT RESPONSES
+     ======================================================= */
+
+  function getChatbotResponse(question) {
+
+    const text = question.toLowerCase();
 
     if (
-      query.includes('price') ||
-      query.includes('cheap') ||
-      query.includes('discount') ||
-      query.includes('cost')
+      text.includes('hello') ||
+      text.includes('hi') ||
+      text.includes('hey')
     ) {
-      return 'BiteEco is designed to help customers discover ' +
-        'affordable surplus food offers. Visit Find Food to ' +
-        'explore the illustrative listings and prices.';
+
+      return 'Hello! Welcome to BiteEco. I can answer basic questions about food listings, the marketplace concept and sustainability.';
+
     }
 
     if (
-      query.includes('how') ||
-      query.includes('work') ||
-      query.includes('buy')
+      text.includes('what is biteeco') ||
+      text.includes('about biteeco') ||
+      text.includes('what is bite eco')
     ) {
-      return 'The proposed BiteEco journey is to discover an ' +
-        'offer, review its details, and follow the business’s ' +
-        'collection instructions. Online ordering and payments ' +
-        'are not available in this academic prototype.';
+
+      return 'BiteEco is an academic marketplace concept exploring how Manchester food businesses could make suitable surplus food available to local consumers at reduced prices.';
+
     }
 
     if (
-      query.includes('collect') ||
-      query.includes('collection') ||
-      query.includes('pickup') ||
-      query.includes('pick up')
+      text.includes('food') ||
+      text.includes('offer') ||
+      text.includes('listing') ||
+      text.includes('meal')
     ) {
-      return 'Collection details in the current listings are ' +
-        'illustrative only. No real food collection can be ' +
-        'booked through this prototype.';
+
+      return 'You can explore the example food listings on our Find Food page. Please remember that the displayed offers are illustrative and cannot be purchased or reserved.';
+
     }
 
     if (
-      query.includes('business') ||
-      query.includes('restaurant') ||
-      query.includes('partner')
+      text.includes('price') ||
+      text.includes('cheap') ||
+      text.includes('discount') ||
+      text.includes('affordable')
     ) {
-      return 'Food businesses interested in the proposed ' +
-        'marketplace can explore the Businesses page. ' +
-        'The enquiry form is a demonstration and does not ' +
-        'send or store information.';
+
+      return 'BiteEco aims to explore more affordable access to surplus food. Prices displayed on the website are examples for the academic prototype.';
+
     }
 
     if (
-      query.includes('waste') ||
-      query.includes('sustain') ||
-      query.includes('environment')
+      text.includes('business') ||
+      text.includes('restaurant') ||
+      text.includes('cafe') ||
+      text.includes('partner')
     ) {
-      return 'BiteEco aims to support food-waste reduction by ' +
-        'helping businesses make suitable surplus food visible ' +
-        'to consumers. Actual environmental savings have not ' +
-        'been measured by this prototype.';
+
+      return 'Restaurants, cafés and food retailers could be potential partners in a future BiteEco service. Visit the Businesses page to explore the proposed partnership journey.';
+
     }
 
     if (
-      query.includes('safe') ||
-      query.includes('allergen') ||
-      query.includes('ingredient')
+      text.includes('sustainability') ||
+      text.includes('environment') ||
+      text.includes('waste')
     ) {
-      return 'Please check ingredients, allergens, storage and ' +
-        'food-safety information directly with the food business. ' +
-        'This prototype does not verify live product information.';
+
+      return 'BiteEco focuses on food waste awareness and responsible consumption. The current prototype does not measure food saved or environmental impact. Visit our Sustainability page to learn more.';
+
     }
 
     if (
-      query.includes('contact') ||
-      query.includes('help') ||
-      query.includes('support')
+      text.includes('reserve') ||
+      text.includes('book') ||
+      text.includes('order') ||
+      text.includes('payment') ||
+      text.includes('buy')
     ) {
-      return 'Visit the Support or Contact page for project ' +
-        'information. These forms are demonstration-only and ' +
-        'do not transmit messages.';
+
+      return 'Real reservations, orders and payments are not available in this academic prototype. The food selection buttons only demonstrate a possible future interaction.';
+
     }
 
-    return 'I can help with BiteEco’s proposed marketplace, ' +
-      'food offers, collection process, sustainability and ' +
-      'business participation. What would you like to know?';
+    if (
+      text.includes('account') ||
+      text.includes('login') ||
+      text.includes('password') ||
+      text.includes('sign in')
+    ) {
+
+      return 'The Account page demonstrates a possible sign-in interface. It does not create accounts or authenticate users. Please do not enter a real password.';
+
+    }
+
+    if (
+      text.includes('contact') ||
+      text.includes('email') ||
+      text.includes('support') ||
+      text.includes('help')
+    ) {
+
+      return 'Visit the Contact or Support page for project information and the demonstration enquiry form. The example email addresses are placeholders, not monitored addresses.';
+
+    }
+
+    if (
+      text.includes('real') ||
+      text.includes('prototype') ||
+      text.includes('demo') ||
+      text.includes('live')
+    ) {
+
+      return 'BiteEco is currently an academic website prototype. Its listings, forms, account interface and scripted assistant demonstrate proposed features rather than a live marketplace service.';
+
+    }
+
+    return 'Thank you for your question. I can provide basic information about BiteEco, food listings, business participation, accounts and sustainability. Try asking about one of these topics.';
+
   }
 
-  if (chatLauncher && chatPanel) {
-    chatLauncher.addEventListener('click', () => {
-      const willOpen = chatPanel.hidden;
 
-      chatPanel.hidden = !willOpen;
-      chatLauncher.setAttribute('aria-expanded', String(willOpen));
-
-      if (willOpen && chatInput) {
-        chatInput.focus();
-      }
-
-      trackEvent('assistant_opened', {
-        assistant_type: 'scripted_prototype'
-      });
-    });
-  }
-
-  if (chatClose && chatPanel) {
-    chatClose.addEventListener('click', () => {
-      chatPanel.hidden = true;
-
-      if (chatLauncher) {
-        chatLauncher.setAttribute('aria-expanded', 'false');
-        chatLauncher.focus();
-      }
-
-      trackEvent('assistant_closed');
-    });
-  }
+  /* =======================================================
+     16. CHATBOT FORM SUBMISSION
+     ======================================================= */
 
   if (chatForm && chatInput) {
+
     chatForm.addEventListener('submit', event => {
+
       event.preventDefault();
 
       const question = chatInput.value.trim();
 
-      if (!question) {
-        chatInput.focus();
-        return;
-      }
+      if (!question) return;
 
       addChatMessage(question, 'user');
 
-      trackEvent('assistant_message_sent', {
-        assistant_type: 'scripted_prototype',
-        message_category: 'customer_enquiry'
-      });
+      const response = getChatbotResponse(question);
 
-      const response = getAssistantResponse(question);
+      addChatMessage(response, 'bot');
 
-      addChatMessage(response, 'assistant');
-
-      trackEvent('assistant_response_displayed', {
-        assistant_type: 'scripted_prototype'
+      window.biteEcoAnalytics.track('chatbot_message', {
+        message_topic: 'general_enquiry'
       });
 
       chatInput.value = '';
+
       chatInput.focus();
+
     });
+
   }
 
+
   /* =======================================================
-     13. UTM CAMPAIGN ATTRIBUTION
+     17. OUTBOUND LINK TRACKING
      ======================================================= */
 
-  const campaignParameters = new URLSearchParams(
+  document.querySelectorAll('a[href]').forEach(link => {
+
+    link.addEventListener('click', () => {
+
+      const destination = link.href;
+
+      if (
+        destination.startsWith('http') &&
+        !destination.includes(window.location.hostname)
+      ) {
+
+        window.biteEcoAnalytics.track('outbound_link_click', {
+          link_url: destination,
+          link_text: link.textContent.trim()
+        });
+
+      }
+
+    });
+
+  });
+
+
+  /* =======================================================
+     18. UTM CAMPAIGN TRACKING
+     ======================================================= */
+
+  const urlParameters = new URLSearchParams(
     window.location.search
   );
 
-  const utmSource = campaignParameters.get('utm_source');
-  const utmMedium = campaignParameters.get('utm_medium');
-  const utmCampaign = campaignParameters.get('utm_campaign');
+  const campaignSource = urlParameters.get('utm_source');
 
-  if (utmSource || utmMedium || utmCampaign) {
-    trackEvent('biteeco_campaign_landing', {
-      campaign_source: utmSource || '(not set)',
-      campaign_medium: utmMedium || '(not set)',
-      campaign_name: utmCampaign || '(not set)'
+  const campaignMedium = urlParameters.get('utm_medium');
+
+  const campaignName = urlParameters.get('utm_campaign');
+
+  if (
+    campaignSource ||
+    campaignMedium ||
+    campaignName
+  ) {
+
+    window.biteEcoAnalytics.track('campaign_landing', {
+      campaign_source: campaignSource || 'not_set',
+      campaign_medium: campaignMedium || 'not_set',
+      campaign_name: campaignName || 'not_set'
     });
+
   }
 
+
   /* =======================================================
-     14. PAGE INITIALISATION
+     19. INITIAL ACCESSIBILITY STATUS
      ======================================================= */
 
-  // Make feedback containers accessible to assistive technology.
-  document.querySelectorAll(
-    '.form-status, .status, .selection-feedback'
-  ).forEach(element => {
-    element.setAttribute('aria-live', 'polite');
+  document.querySelectorAll('.form-status').forEach(status => {
+
+    if (!status.hasAttribute('role')) {
+      status.setAttribute('role', 'status');
+    }
+
+    if (!status.hasAttribute('aria-live')) {
+      status.setAttribute('aria-live', 'polite');
+    }
+
   });
 
-  // Ensure hidden chatbot starts closed.
-  if (chatPanel && !chatPanel.hasAttribute('hidden')) {
+
+  /* =======================================================
+     20. INITIALISE CHAT PANEL
+     ======================================================= */
+
+  if (chatPanel) {
     chatPanel.hidden = true;
   }
 
-  console.info(
-    'BiteEco website initialised. GA4 tracking helper available.'
-  );
+  if (chatLauncher) {
+    chatLauncher.setAttribute('aria-expanded', 'false');
+  }
+
+
+  /* =======================================================
+     21. INITIAL PAGE VIEW EVENT
+     ======================================================= */
+
+  window.biteEcoAnalytics.track('biteeco_page_ready', {
+    page_name: document.title
+  });
+
+  console.log('BiteEco website JavaScript initialised.');
 
 });
 
