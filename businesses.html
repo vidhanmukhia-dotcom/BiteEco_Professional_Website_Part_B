@@ -1,10 +1,608 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>For Restaurants and Cafés | Join BiteEco</title><meta name="description" content="Find out how restaurants and cafés can list suitable surplus food and reach local consumers through the proposed BiteEco marketplace."><meta name="theme-color" content="#063e2e"><!-- GA4: Add the real Measurement ID only after creating your GA4 web stream. --><!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script> --><link rel="stylesheet" href="styles.css"></head><body><a class="skip" href="#main">Skip to main content</a><div class="announcement"><div class="container"><span>🍃 Good food deserves a second chance.</span><span>Manchester, UK · Sustainable surplus-food marketplace</span></div></div><header class="header"><div class="container nav"><a class="logo" href="index.html" aria-label="BiteEco home"><span class="leaf">❧</span><span>Bite<span>Eco</span></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">☰ Menu</button><nav class="navlinks" id="main-nav" aria-label="Main navigation"><a href="index.html" >Home</a><a href="find-food.html" >Find Food</a><a href="how-it-works.html" >How It Works</a><a href="businesses.html" aria-current=page>For Businesses</a><a href="sustainability.html" >Sustainability</a><a href="blog.html" >Blog/Resources</a><a href="about.html" >About</a><a href="support.html" >Support</a></nav><div class="nav-actions"><a class="btn small light" href="account.html">Account ↗</a></div></div></header><main id="main">
-<section class="page-hero"><div class="container"><span class="eyebrow">For restaurants, cafés and bakeries</span><h1>Make surplus work harder.</h1><p>Reach local customers, recover potential value from suitable unsold food and take a practical step towards reducing food waste.</p><a class="btn" href="#interest">Register your interest →</a></div></section>
-<section class="content container"><div class="benefit-grid"><article class="benefit"><div class="ico">£</div><h3>Recover value</h3><p>Offer suitable surplus at a reduced price rather than allowing it to go unused.</p></article><article class="benefit"><div class="ico">📍</div><h3>Reach local people</h3><p>Show your offers to nearby consumers searching for affordable food.</p></article><article class="benefit"><div class="ico">♻️</div><h3>Show your commitment</h3><p>Communicate your approach to reducing avoidable food waste.</p></article></div><section class="section"><div class="two-col"><div><span class="eyebrow">The listing process</span><h2>Four steps for food partners</h2><ol class="checklist"><li>Create a business profile and provide verified details.</li><li>Describe suitable surplus food, quantity and price.</li><li>Set a clear collection location and time window.</li><li>Manage reservations and confirm completed collections.</li></ol></div><div class="panel"><h2>Responsible listings matter</h2><p>Businesses remain responsible for food safety, accurate descriptions, ingredient and allergen information, safe storage and handover. A live BiteEco service would establish onboarding checks and clear operating terms.</p></div></div></section><div class="panel" id="interest"><h2>Register your business interest</h2><p class="muted">This demonstration form does not send or store information.</p><form class="form" id="business-form"><div class="field"><label for="biz-name">Business name</label><input id="biz-name" required placeholder="Your restaurant or café"></div><div class="field"><label for="biz-email">Business email</label><input id="biz-email" type="email" required placeholder="name@business.co.uk"></div><div class="field"><label for="biz-type">Business type</label><select id="biz-type"><option>Restaurant</option><option>Café</option><option>Bakery</option><option>Other food business</option></select></div><button class="btn" type="submit">Submit interest (demo)</button><p class="status" id="biz-status" aria-live="polite"></p></form></div></section>
-</main>
-<footer class="footer"><div class="container footer-grid">
-<div><a class="logo" href="index.html"><span class="leaf">❧</span><span>Bite<span>Eco</span></span></a><p>Save food. Save money. Support local businesses. BiteEco is a proposed sustainable surplus-food marketplace designed around better use of suitable unsold food.</p></div>
-<div><h3>Explore</h3><div class="footer-links"><a href="find-food.html">Find Food</a><a href="how-it-works.html">How It Works</a><a href="businesses.html">For Businesses</a><a href="sustainability.html">Sustainability</a></div></div>
-<div><h3>Help & Information</h3><div class="footer-links"><a href="about.html">About BiteEco</a><a href="blog.html">Blog / Resources</a><a href="support.html">FAQs & Support</a><a href="contact.html">Contact</a><a href="account.html">Account demo</a></div></div>
-<div><h3>Stay in the loop</h3><p>Get occasional updates about affordable food and reducing food waste.</p><form class="newsletter" onsubmit="event.preventDefault();this.querySelector('button').textContent='Thanks!';"><label class="sr-only" for="news-email">Email address</label><input id="news-email" type="email" placeholder="Your email address" required><button class="btn small" type="submit">Join</button></form><p class="muted">Demo form only; no details are sent.</p></div>
-</div><div class="container copyright"><span>© 2026 BiteEco · Academic website prototype</span><span><a href="support.html">FAQs</a> &nbsp;·&nbsp; <a href="contact.html">Contact</a> &nbsp;·&nbsp; Sample offers are illustrative</span></div></footer><script src="assets/site.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>For Food Businesses | Join the BiteEco Marketplace Concept</title>
+
+    <meta name="description"
+        content="Discover how Manchester restaurants, cafés and food retailers could participate in the BiteEco surplus food marketplace concept.">
+
+    <meta name="keywords"
+        content="surplus food for restaurants Manchester, food waste solutions for cafés, surplus food marketplace, Manchester food businesses">
+
+    <meta name="author" content="BiteEco">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <script src="site.js" defer></script>
+
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+
+    <!-- HEADER -->
+
+    <header class="site-header">
+
+        <div class="container nav-container">
+
+            <a href="index.html" class="logo">BiteEco</a>
+
+            <button class="menu-toggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="primary-navigation">
+                ☰
+            </button>
+
+            <nav class="navlinks"
+                id="primary-navigation"
+                aria-label="Main navigation">
+
+                <a href="index.html">Home</a>
+                <a href="find-food.html">Find Food</a>
+                <a href="how-it-works.html">How It Works</a>
+                <a href="about.html">About</a>
+                <a href="businesses.html">For Businesses</a>
+                <a href="sustainability.html">Sustainability</a>
+                <a href="blog.html">Blog</a>
+                <a href="support.html">Support</a>
+                <a href="contact.html">Contact</a>
+                <a href="account.html">Account</a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main id="main-content">
+
+
+        <!-- HERO -->
+
+        <section class="page-hero">
+
+            <div class="container">
+
+                <p class="eyebrow">FOR LOCAL FOOD BUSINESSES</p>
+
+                <h1>Give Suitable Surplus Food More Visibility</h1>
+
+                <p>
+                    Discover how BiteEco proposes to help
+                    restaurants, cafés and independent food
+                    businesses communicate suitable surplus
+                    food offers to local consumers.
+                </p>
+
+                <a href="#business-interest" class="btn btn-primary">
+                    Express Your Interest
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- INTRODUCTION -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <h2>Why Consider Surplus Food Visibility?</h2>
+
+                    <p>
+                        Unsold suitable food can represent
+                        a missed opportunity for businesses
+                        and consumers alike.
+                    </p>
+
+                </div>
+
+                <div class="card-grid">
+
+                    <article class="info-card">
+
+                        <h3>Improve Product Visibility</h3>
+
+                        <p>
+                            The proposed platform would provide
+                            a dedicated space for businesses
+                            to display suitable surplus offers.
+                        </p>
+
+                    </article>
+
+                    <article class="info-card">
+
+                        <h3>Reach Potential Customers</h3>
+
+                        <p>
+                            Businesses could make surplus
+                            products visible to students,
+                            young professionals and other
+                            interested local consumers.
+                        </p>
+
+                    </article>
+
+                    <article class="info-card">
+
+                        <h3>Support Responsible Practices</h3>
+
+                        <p>
+                            Suitable surplus food offers
+                            could provide another route
+                            for businesses to communicate
+                            their waste-reduction efforts.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BUSINESS JOURNEY -->
+
+        <section class="section section-alt">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="eyebrow">PROPOSED PARTICIPATION JOURNEY</p>
+
+                    <h2>How Business Participation Could Work</h2>
+
+                    <p>
+                        A clear process would help businesses
+                        understand the information and
+                        responsibilities involved.
+                    </p>
+
+                </div>
+
+                <div class="steps-grid">
+
+                    <article class="step-card">
+
+                        <span class="step-number">01</span>
+
+                        <h3>Express Interest</h3>
+
+                        <p>
+                            A business provides its basic
+                            organisation and contact details
+                            through an interest form.
+                        </p>
+
+                    </article>
+
+                    <article class="step-card">
+
+                        <span class="step-number">02</span>
+
+                        <h3>Review Requirements</h3>
+
+                        <p>
+                            The proposed marketplace would
+                            need to establish eligibility,
+                            food safety arrangements and
+                            listing requirements.
+                        </p>
+
+                    </article>
+
+                    <article class="step-card">
+
+                        <span class="step-number">03</span>
+
+                        <h3>Prepare Food Listings</h3>
+
+                        <p>
+                            Businesses could provide product
+                            names, descriptions, prices,
+                            allergens and collection windows.
+                        </p>
+
+                    </article>
+
+                    <article class="step-card">
+
+                        <span class="step-number">04</span>
+
+                        <h3>Communicate Availability</h3>
+
+                        <p>
+                            In a fully operational service,
+                            suitable offers could be displayed
+                            for consumers to discover.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INFORMATION REQUIREMENTS -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <h2>What Information Would a Business Need?</h2>
+
+                    <p>
+                        Accurate information is important
+                        for consumer confidence and safe
+                        collection arrangements.
+                    </p>
+
+                </div>
+
+                <div class="article-content">
+
+                    <ul>
+
+                        <li>
+                            Business name and contact information.
+                        </li>
+
+                        <li>
+                            Food product name and clear description.
+                        </li>
+
+                        <li>
+                            Price and quantity available.
+                        </li>
+
+                        <li>
+                            Relevant allergen information.
+                        </li>
+
+                        <li>
+                            Storage and handling instructions.
+                        </li>
+
+                        <li>
+                            Collection address and collection window.
+                        </li>
+
+                        <li>
+                            Accurate availability updates.
+                        </li>
+
+                    </ul>
+
+                    <p>
+                        Businesses would remain responsible
+                        for ensuring that food is suitable
+                        for consumption and that applicable
+                        food safety requirements are followed.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BUSINESS BENEFITS -->
+
+        <section class="section section-alt">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <h2>Potential Benefits for Participating Businesses</h2>
+
+                </div>
+
+                <div class="card-grid">
+
+                    <article class="info-card">
+
+                        <h3>Potential Revenue Recovery</h3>
+
+                        <p>
+                            Selling suitable surplus items
+                            at an appropriate discount may
+                            help recover some value from
+                            products that would otherwise
+                            remain unsold.
+                        </p>
+
+                    </article>
+
+                    <article class="info-card">
+
+                        <h3>Customer Engagement</h3>
+
+                        <p>
+                            Surplus offers could introduce
+                            businesses to customers interested
+                            in affordable food and responsible
+                            consumption.
+                        </p>
+
+                    </article>
+
+                    <article class="info-card">
+
+                        <h3>Waste Awareness</h3>
+
+                        <p>
+                            Participation could support
+                            wider awareness of stock management,
+                            food waste prevention and
+                            responsible business practices.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BUSINESS INTEREST FORM -->
+
+        <section class="section" id="business-interest">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="eyebrow">BUSINESS ENQUIRY</p>
+
+                    <h2>Express Your Interest in BiteEco</h2>
+
+                    <p>
+                        Complete the demonstration form
+                        to explore the proposed business
+                        participation process.
+                    </p>
+
+                </div>
+
+                <form id="business-form" class="contact-form">
+
+                    <div class="form-group">
+
+                        <label for="business-name">
+                            Business name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="business-name"
+                            name="business-name"
+                            placeholder="Enter your business name"
+                            required
+                            minlength="2">
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="business-type">
+                            Business type
+                        </label>
+
+                        <select id="business-type"
+                            name="business-type"
+                            required>
+
+                            <option value="">
+                                Select business type
+                            </option>
+
+                            <option value="restaurant">
+                                Restaurant
+                            </option>
+
+                            <option value="cafe">
+                                Café
+                            </option>
+
+                            <option value="bakery">
+                                Bakery
+                            </option>
+
+                            <option value="retailer">
+                                Food retailer
+                            </option>
+
+                            <option value="other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="business-email">
+                            Business email address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="business-email"
+                            name="business-email"
+                            placeholder="name@example.com"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="business-location">
+                            Business location
+                        </label>
+
+                        <input
+                            type="text"
+                            id="business-location"
+                            name="business-location"
+                            placeholder="e.g. Manchester City Centre"
+                            required>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="business-message">
+                            Tell us about your interest
+                        </label>
+
+                        <textarea
+                            id="business-message"
+                            name="business-message"
+                            rows="5"
+                            placeholder="Describe your business and how you might use a surplus food marketplace."
+                            required
+                            minlength="10"></textarea>
+
+                    </div>
+
+
+                    <div class="form-group checkbox-group">
+
+                        <label for="business-consent">
+
+                            <input
+                                type="checkbox"
+                                id="business-consent"
+                                name="business-consent"
+                                required>
+
+                            I understand that this is an academic
+                            demonstration form and my details
+                            will not be transmitted.
+
+                        </label>
+
+                    </div>
+
+
+                    <button type="submit" class="btn btn-primary">
+                        Submit Demonstration Enquiry
+                    </button>
+
+
+                    <p id="biz-status"
+                        class="form-status"
+                        role="status"
+                        aria-live="polite">
+
+                    </p>
+
+                </form>
+
+                <p class="form-note">
+                    Prototype notice: This form is not connected
+                    to a database or email service. No information
+                    is transmitted or stored by BiteEco.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CTA -->
+
+        <section class="section section-alt">
+
+            <div class="container">
+
+                <div class="cta-panel">
+
+                    <h2>Explore the Consumer Experience</h2>
+
+                    <p>
+                        See how local surplus food offers
+                        could be presented to potential customers.
+                    </p>
+
+                    <a href="find-food.html" class="btn btn-primary">
+                        View Demonstration Offers
+                    </a>
+
+                    <a href="how-it-works.html" class="btn btn-secondary">
+                        Understand the Marketplace
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <p>
+                <strong>BiteEco</strong> |
+                Sustainable Surplus Food Marketplace Concept
+            </p>
+
+            <p>Manchester, United Kingdom</p>
+
+            <p>
+                <a href="about.html">About</a> |
+                <a href="blog.html">Blog</a> |
+                <a href="contact.html">Contact</a> |
+                <a href="support.html">Support</a>
+            </p>
+
+            <p>
+                © <span id="current-year"></span> BiteEco.
+                Academic demonstration website.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
