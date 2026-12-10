@@ -1,10 +1,525 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Food Waste Reduction and Sustainability | BiteEco</title><meta name="description" content="Learn how BiteEco aims to connect affordable food with local food-waste reduction and sustainable consumption."><meta name="theme-color" content="#063e2e"><!-- GA4: Add the real Measurement ID only after creating your GA4 web stream. --><!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script> --><link rel="stylesheet" href="styles.css"></head><body><a class="skip" href="#main">Skip to main content</a><div class="announcement"><div class="container"><span>🍃 Good food deserves a second chance.</span><span>Manchester, UK · Sustainable surplus-food marketplace</span></div></div><header class="header"><div class="container nav"><a class="logo" href="index.html" aria-label="BiteEco home"><span class="leaf">❧</span><span>Bite<span>Eco</span></span></a><button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">☰ Menu</button><nav class="navlinks" id="main-nav" aria-label="Main navigation"><a href="index.html" >Home</a><a href="find-food.html" >Find Food</a><a href="how-it-works.html" >How It Works</a><a href="businesses.html" >For Businesses</a><a href="sustainability.html" aria-current=page>Sustainability</a><a href="blog.html" >Blog/Resources</a><a href="about.html" >About</a><a href="support.html" >Support</a></nav><div class="nav-actions"><a class="btn small light" href="account.html">Account ↗</a></div></div></header><main id="main">
-<section class="page-hero"><div class="container"><span class="eyebrow">Our sustainability focus</span><h1>Less waste. More value.</h1><p>Food waste has environmental and economic consequences. BiteEco aims to make it easier for suitable surplus food to reach people who can enjoy it.</p></div></section>
-<section class="content container"><div class="two-col"><div class="panel"><span class="pill">The challenge</span><h2>Food waste is a global issue.</h2><p>UNEP's Food Waste Index Report 2024 estimates that 1.05 billion tonnes of food waste were generated in 2022 across households, food service and retail. The report highlights the scale of the challenge and the importance of prevention.</p></div><div class="panel"><span class="pill">The opportunity</span><h2>Make local action easier.</h2><p>By connecting food businesses with nearby consumers, BiteEco proposes a route for suitable end-of-day surplus to be offered at reduced prices, helping consumers save and businesses recover some value.</p></div></div><section class="section"><span class="eyebrow">Our intended impact</span><h2>Three areas of value</h2><div class="benefit-grid"><article class="benefit"><div class="ico">🌍</div><h3>Environmental</h3><p>Support prevention of avoidable food waste and the resources embodied in food production.</p></article><article class="benefit"><div class="ico">🤝</div><h3>Social</h3><p>Make discounted food more discoverable for students and price-conscious local consumers.</p></article><article class="benefit"><div class="ico">📊</div><h3>Economic</h3><p>Give food businesses a potential route to recover value from suitable surplus stock.</p></article></div></section><p class="notice">BiteEco does not currently measure food saved or emissions avoided. A live service would need a transparent methodology based on verified offer and collection data before publishing impact claims.</p></section>
-</main>
-<footer class="footer"><div class="container footer-grid">
-<div><a class="logo" href="index.html"><span class="leaf">❧</span><span>Bite<span>Eco</span></span></a><p>Save food. Save money. Support local businesses. BiteEco is a proposed sustainable surplus-food marketplace designed around better use of suitable unsold food.</p></div>
-<div><h3>Explore</h3><div class="footer-links"><a href="find-food.html">Find Food</a><a href="how-it-works.html">How It Works</a><a href="businesses.html">For Businesses</a><a href="sustainability.html">Sustainability</a></div></div>
-<div><h3>Help & Information</h3><div class="footer-links"><a href="about.html">About BiteEco</a><a href="blog.html">Blog / Resources</a><a href="support.html">FAQs & Support</a><a href="contact.html">Contact</a><a href="account.html">Account demo</a></div></div>
-<div><h3>Stay in the loop</h3><p>Get occasional updates about affordable food and reducing food waste.</p><form class="newsletter" onsubmit="event.preventDefault();this.querySelector('button').textContent='Thanks!';"><label class="sr-only" for="news-email">Email address</label><input id="news-email" type="email" placeholder="Your email address" required><button class="btn small" type="submit">Join</button></form><p class="muted">Demo form only; no details are sent.</p></div>
-</div><div class="container copyright"><span>© 2026 BiteEco · Academic website prototype</span><span><a href="support.html">FAQs</a> &nbsp;·&nbsp; <a href="contact.html">Contact</a> &nbsp;·&nbsp; Sample offers are illustrative</span></div></footer><script src="assets/site.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="en-GB">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Food Sustainability and Waste Reduction | BiteEco Manchester</title>
+
+    <meta name="description"
+        content="Discover how BiteEco promotes awareness of surplus food, responsible consumption and food waste reduction through a sustainable marketplace concept in Manchester.">
+
+    <meta name="keywords"
+        content="food sustainability Manchester, food waste reduction, surplus food marketplace, responsible consumption, sustainable food choices">
+
+    <meta name="author" content="BiteEco">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <script src="site.js" defer></script>
+
+</head>
+
+<body>
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+
+    <!-- HEADER -->
+
+    <header class="site-header">
+
+        <div class="container nav-container">
+
+            <a href="index.html" class="logo">BiteEco</a>
+
+            <button class="menu-toggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="primary-navigation">
+                ☰
+            </button>
+
+            <nav class="navlinks"
+                id="primary-navigation"
+                aria-label="Main navigation">
+
+                <a href="index.html">Home</a>
+                <a href="find-food.html">Find Food</a>
+                <a href="how-it-works.html">How It Works</a>
+                <a href="about.html">About</a>
+                <a href="businesses.html">For Businesses</a>
+                <a href="sustainability.html">Sustainability</a>
+                <a href="blog.html">Blog</a>
+                <a href="support.html">Support</a>
+                <a href="contact.html">Contact</a>
+                <a href="account.html">Account</a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <main id="main-content">
+
+
+        <!-- HERO -->
+
+        <section class="page-hero">
+
+            <div class="container">
+
+                <p class="eyebrow">OUR ENVIRONMENTAL PURPOSE</p>
+
+                <h1>A More Responsible Approach to Food</h1>
+
+                <p>
+                    BiteEco explores how surplus food visibility,
+                    informed consumer choices and local business
+                    participation could contribute to more
+                    sustainable food consumption.
+                </p>
+
+                <a href="#our-approach" class="btn btn-primary">
+                    Explore Our Approach
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- INTRODUCTION -->
+
+        <section class="section" id="our-approach">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <h2>Why Food Sustainability Matters</h2>
+
+                    <p>
+                        Food sustainability involves using resources
+                        responsibly and reducing avoidable losses
+                        throughout the food system.
+                    </p>
+
+                </div>
+
+                <div class="card-grid">
+
+                    <article class="info-card">
+
+                        <h3>Environmental Responsibility</h3>
+
+                        <p>
+                            Producing food requires land, water,
+                            energy, labour and transportation.
+                            Preventing avoidable food waste can
+                            help reduce unnecessary resource use.
+                        </p>
+
+                    </article>
+
+                    <article class="info-card">
+
+                        <h3>Economic Value</h3>
+
+                        <p>
+                            Suitable surplus products may offer
+                            businesses an opportunity to recover
+                            some value from items that might
+                            otherwise remain unsold.
+                        </p>
+
+                    </article>
+
+                    <article class="info-card">
+
+                        <h3>Consumer Awareness</h3>
+
+                        <p>
+                            Better information can help consumers
+                            understand surplus food and make
+                            more informed purchasing decisions.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- OUR MODEL -->
+
+        <section class="section section-alt">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="eyebrow">THE BITEECO MODEL</p>
+
+                    <h2>How the Concept Encourages Responsible Consumption</h2>
+
+                    <p>
+                        BiteEco proposes a digital connection between
+                        participating food businesses and consumers.
+                    </p>
+
+                </div>
+
+                <div class="steps-grid">
+
+                    <article class="step-card">
+
+                        <span class="step-number">01</span>
+
+                        <h3>Identify Suitable Surplus</h3>
+
+                        <p>
+                            Food businesses identify suitable
+                            unsold products that can be offered
+                            safely within appropriate time limits.
+                        </p>
+
+                    </article>
+
+                    <article class="step-card">
+
+                        <span class="step-number">02</span>
+
+                        <h3>Communicate Availability</h3>
+
+                        <p>
+                            Businesses could publish product
+                            descriptions, prices, allergen
+                            information and collection details.
+                        </p>
+
+                    </article>
+
+                    <article class="step-card">
+
+                        <span class="step-number">03</span>
+
+                        <h3>Enable Consumer Discovery</h3>
+
+                        <p>
+                            Consumers could explore available
+                            offers and compare suitable options
+                            before visiting a participating business.
+                        </p>
+
+                    </article>
+
+                    <article class="step-card">
+
+                        <span class="step-number">04</span>
+
+                        <h3>Encourage Responsible Use</h3>
+
+                        <p>
+                            Consumers follow collection,
+                            storage and food safety guidance
+                            to use purchased products responsibly.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SUSTAINABILITY PRIORITIES -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <h2>Our Sustainability Priorities</h2>
+
+                    <p>
+                        The project focuses on practical areas
+                        where a surplus-food marketplace concept
+                        could contribute to responsible consumption.
+                    </p>
+
+                </div>
+
+                <div class="card-grid">
+
+                    <article class="info-card">
+
+                        <h3>Reducing Avoidable Food Waste</h3>
+
+                        <p>
+                            Improving the visibility of suitable
+                            surplus products may create additional
+                            opportunities for their consumption.
+                        </p>
+
+                    </article>
+
+                    <article class="info-card">
+
+                        <h3>Supporting Local Businesses</h3>
+
+                        <p>
+                            The concept gives local food businesses
+                            a proposed way to communicate surplus
+                            availability to interested customers.
+                        </p>
+
+                    </article>
+
+                    <article class="info-card">
+
+                        <h3>Promoting Affordable Choices</h3>
+
+                        <p>
+                            Discounted surplus offers could provide
+                            additional meal options for students,
+                            young professionals and budget-conscious
+                            consumers.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RESPONSIBLE CONSUMPTION -->
+
+        <section class="section section-alt">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <h2>Responsible Food Consumption Starts with Information</h2>
+
+                    <p>
+                        Sustainability must always be balanced
+                        with food quality and consumer safety.
+                    </p>
+
+                </div>
+
+                <div class="article-content">
+
+                    <h3>Food Safety Comes First</h3>
+
+                    <p>
+                        Surplus food should only be offered when
+                        it is suitable for consumption and handled
+                        in accordance with applicable food safety
+                        requirements. Discounting does not remove
+                        the responsibility to provide accurate
+                        product information.
+                    </p>
+
+                    <h3>Clear Product Information</h3>
+
+                    <p>
+                        A functioning marketplace would need to
+                        communicate relevant allergen information,
+                        storage requirements, collection periods
+                        and product descriptions. Consumers should
+                        always check these details before choosing
+                        an item.
+                    </p>
+
+                    <h3>Avoiding Unsupported Environmental Claims</h3>
+
+                    <p>
+                        BiteEco does not currently calculate
+                        measured carbon savings, kilograms of food
+                        rescued or reductions in landfill waste.
+                        Such claims would require reliable
+                        operational data and a transparent
+                        measurement methodology.
+                    </p>
+
+                    <p>
+                        The current website demonstrates a proposed
+                        model and its potential sustainability
+                        contribution rather than reporting verified
+                        environmental outcomes.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SDG ALIGNMENT -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <p class="eyebrow">GLOBAL SUSTAINABILITY CONTEXT</p>
+
+                    <h2>Connection with the UN Sustainable Development Goals</h2>
+
+                    <p>
+                        BiteEco's concept is relevant to selected
+                        United Nations Sustainable Development Goals.
+                    </p>
+
+                </div>
+
+                <div class="card-grid">
+
+                    <article class="info-card">
+
+                        <h3>SDG 12: Responsible Consumption and Production</h3>
+
+                        <p>
+                            The strongest connection is with
+                            responsible consumption and production.
+                            Target 12.3 addresses food waste and
+                            food losses.
+                        </p>
+
+                        <a href="https://sdgs.un.org/goals/goal12"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Official UN Goal 12 information
+                        </a>
+
+                    </article>
+
+                    <article class="info-card">
+
+                        <h3>SDG 11: Sustainable Cities and Communities</h3>
+
+                        <p>
+                            The project explores how local urban
+                            businesses and consumers could
+                            participate in more responsible
+                            resource use.
+                        </p>
+
+                        <a href="https://sdgs.un.org/goals/goal11"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Official UN Goal 11 information
+                        </a>
+
+                    </article>
+
+                    <article class="info-card">
+
+                        <h3>SDG 13: Climate Action</h3>
+
+                        <p>
+                            Preventing avoidable food waste is
+                            relevant to wider efforts to reduce
+                            environmental pressures associated
+                            with food systems.
+                        </p>
+
+                        <a href="https://sdgs.un.org/goals/goal13"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                            Official UN Goal 13 information
+                        </a>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CALL TO ACTION -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="cta-panel">
+
+                    <h2>Be Part of a More Responsible Food Culture</h2>
+
+                    <p>
+                        Explore the BiteEco concept and learn
+                        how consumers and businesses could
+                        participate in reducing avoidable food waste.
+                    </p>
+
+                    <a href="blog.html" class="btn btn-primary">
+                        Read Our Sustainability Articles
+                    </a>
+
+                    <a href="find-food.html" class="btn btn-secondary">
+                        Explore Food Offers
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="site-footer">
+
+        <div class="container">
+
+            <p>
+                <strong>BiteEco</strong> |
+                Sustainable Surplus Food Marketplace Concept
+            </p>
+
+            <p>Manchester, United Kingdom</p>
+
+            <p>
+                <a href="about.html">About</a> |
+                <a href="blog.html">Blog</a> |
+                <a href="contact.html">Contact</a> |
+                <a href="support.html">Support</a>
+            </p>
+
+            <p>
+                © <span id="current-year"></span> BiteEco.
+                Academic demonstration website.
+            </p>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
